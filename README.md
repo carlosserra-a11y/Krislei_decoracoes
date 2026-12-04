@@ -2,39 +2,39 @@
 
 Landing page de **aluguel de decorações para festas** (aniversário, chá de bebê, 15 anos e mais) da cliente Krislei.
 
-O objetivo da página é um só: **levar a pessoa a chamar a Krislei no WhatsApp**. O número aparece sempre na tela: no topo, numa barra fixa no celular, num botão flutuante no desktop e nos botões de ação.
+O objetivo da página é um só: **levar a pessoa a chamar a Krislei no WhatsApp**. O número aparece sempre na tela: no topo, no botão verde fixo no canto (celular e computador) e nos botões de ação.
 
-Site 100% estático (HTML + CSS + JavaScript, **sem build**). Publicável direto no GitHub Pages.
+Site 100% estático (HTML + CSS + JavaScript, **sem build**), pensado primeiro para o celular.
 
 ## O que a página tem
 
-1. **Hero** com 3 arcos de fotos reais, inclinação 3D que segue o mouse, parallax em camadas, selo giratório e uma **guirlanda de balões em 3D** (Three.js) que muda de cor com o tema e **estoura ao clicar**.
-2. **Faixas de texto** que aceleram conforme a rolagem.
-3. **Portfólio** em grade com filtros (Infantil, 15 anos, Elegantes, Em vídeo), "Ver todos", **visualizador** de fotos e vídeos (setas, teclado e arrastar) com botão "Quero um assim", e 7 paletas que recolorem a página.
-4. **Estúdio 3D**: assistente de 4 passos com um cenário detalhado (painéis, letreiro, bolo e doces, balões, neon, vasos, estante, borboletas, pista de LED) que liga e desliga peças ao vivo. **Giro** com arrastar e inércia (360°), balanço automático, botões, zoom, teclado e duplo toque para voltar. O pedido sai pronto pelo WhatsApp (sem preços) e pode ser **mostrado à família**.
-5. **História** da Krislei (recolhível), **como funciona + dúvidas** e **chamada final** com verificação de data.
+1. **O palco (topo):** carrossel 3D das fotos reais em formato de arco. Arraste para girar; a cor do palco muda com a festa da frente.
+2. **Cenários:** galeria com filtros, visualizador de fotos e vídeos (setas, teclado e deslizar) e botão "Quero um assim".
+3. **Favoritos:** o coração guarda os cenários neste aparelho e manda a lista pronta pelo WhatsApp.
+4. **Pista de LED:** um piso que acende onde o dedo passa.
+5. **Estúdio 3D:** assistente de 4 passos que liga e desliga peças do cenário ao vivo; o pedido sai pronto pelo WhatsApp (sem preços).
+6. **História** da Krislei (recolhível), **como funciona + dúvidas** e **chamada final** com a pergunta da data.
 
-Extras: **fundo animado** com peças flutuando em três profundidades, **balão de conversa** que convida a começar o pedido (uma vez por sessão, depois do topo), anel que segue o mouse e confete.
+**Contato sempre à mão:** o botão verde abre um painel rápido (conversa, tipo de festa, data ou ligação) e, no celular, uma barra de navegação acompanha o botão. Sem JavaScript, os botões continuam sendo links diretos para o WhatsApp.
 
-**Plano B:** sem WebGL, sem as bibliotecas ou com "reduzir movimento" ativado, entram uma guirlanda em CSS e uma foto no lugar do palco 3D.
+**Leveza:** o 3D (Three.js) só é baixado quando a pessoa chega perto do estúdio. Com "reduzir movimento" ou sem WebGL, entram versões paradas.
 
 ## Estrutura
 
 | Caminho | Conteúdo |
 |---|---|
 | `index.html` | A página |
-| `css/` | `tokens.css` (cores e variáveis), `base.css`, `componentes.css`, `secoes.css`, `secoes-2.css` |
+| `css/` | `base.css` (cores, tipografia, botões), `hero.css`, `portfolio.css`, `secoes.css`, `estudio.css`, `contato.css` |
 | `js/config.js` | **O único arquivo para editar na hora de publicar** (WhatsApp, cidade, Instagram, peças, ocasiões) |
-| `js/dados.js`, `js/portfolio-dados.js` | Temas (paletas), fotos e itens do portfólio |
+| `js/dados.js`, `js/portfolio-dados.js` | Temas (cores), fotos e itens do portfólio |
 | `js/whatsapp.js` | Mensagens e links do WhatsApp (funções puras, testadas) |
+| `js/giro.js`, `pista.js`, `favoritos.js`, `contato.js`, `parallax.js` | Carrossel, pista de LED, favoritos, painel de contato e efeitos de rolagem (as contas ficam em arquivos `*-calculos.js` e `*-dados.js`, testados) |
 | `js/estudio3d.js`, `estudio-modelos.js`, `estudio-texturas.js` | Palco 3D: câmera e giro, peças e texturas desenhadas por código |
-| `js/hero-baloes.js` | Balões 3D do hero |
-| `js/*.js` | Portfólio, assistente, animações, fundo, balão de conversa |
 | `assets/fotos`, `assets/videos` | Mídias originais da cliente |
 | `assets/otimizado` | Fotos em WebP (480 px, 960 px e tamanho original) |
 | `assets/logo` | Logotipo **provisório** e favicon |
 | `tools/` | Scripts de mídia (`otimizar-midia.mjs`, `gerar-og.mjs`) |
-| `tests/` | Testes do WhatsApp e do portfólio |
+| `tests/` | Testes das mensagens, do portfólio e das interações |
 | [`PROMPT-LANDING-PAGE.md`](PROMPT-LANDING-PAGE.md) | O prompt da primeira versão (a página evoluiu depois dele) |
 
 ## Rodar localmente
@@ -50,7 +50,7 @@ Depois abra `http://127.0.0.1:5173/`.
 ## Testes
 
 ```powershell
-node --test tests/whatsapp.test.mjs tests/portfolio.test.mjs
+node --test tests/*.test.mjs
 ```
 
 ## Colocar uma foto nova no portfólio

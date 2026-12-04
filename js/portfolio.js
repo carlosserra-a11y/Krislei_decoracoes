@@ -1,42 +1,44 @@
-// Portfólio: grade com filtros e visualizador (foto ou vídeo) com navegação.
+// Galeria com filtros e visualizador (foto ou vídeo) com navegação.
 import { CONFIG } from './config.js';
-import { PORTFOLIO, FILTROS, VISIVEIS_CELULAR, VISIVEIS_DESKTOP, filtrar, itemPorId, vizinho } from './portfolio-dados.js';
-import { FOTOS, fotoSrcset, fotoMaior, temaPorId } from './dados.js';
-import * as wa from './whatsapp.js';
-import { aplicarTema } from './temas.js';
+import { PORTFOLIO, FILTROS, VISIVEIS, filtrar, itemPorId, vizinho } from './portfolio-dados.js';
+import { FOTOS, fotoSrcset, fotoMaior, fotoUrl, larguras } from './dados.js';
 import { registrarProvedor, atualizarLinks } from './site.js';
+import { sincronizarFavoritos } from './favoritos.js';
+import { observarParallax } from './parallax.js';
+import * as wa from './whatsapp.js';
 
 const DISTANCIA_SWIPE = 50;
 const $ = (id) => document.getElementById(id);
 
 let filtroAtual = 'todos';
 let itemAberto = null;
-let lista = [];
+let listaGaleria = [];
+let listaAberta = [];
 
-const avisar = (nome) => document.dispatchEvent(new CustomEvent(nome));
-
-function htmlDoItem(item, indice) {
+function htmlDoItem(item) {
   const foto = FOTOS[item.foto];
   const video = item.tipo === 'video';
-  const classes = ['tile', 'entrando', item.forma ? `tile--${item.forma}` : '', video ? 'tile--video' : ''].filter(Boolean).join(' ');
-  const largura = item.forma === 'grande' ? '50vw' : '25vw';
-  return `<button type="button" class="${classes}" data-item="${item.id}" style="--i:${indice % 8}" aria-label="${video ? 'Assistir' : 'Ampliar'}: ${item.titulo}">
-    <img src="${fotoMaior(item.foto)}" srcset="${fotoSrcset(item.foto)}" sizes="(min-width: 900px) ${largura}, 50vw" width="${foto.w}" height="${foto.h}" loading="lazy" decoding="async" alt="" style="object-position:${item.pos}">
-    <span class="tile__ver"><svg aria-hidden="true"><use href="#${video ? 'i-play' : 'i-mais'}"/></svg></span>
-    <span class="tile__legenda"><b>${item.titulo}</b><small>${item.legenda}</small></span>
-  </button>`;
+  // a foto da pista tem pessoas: fica parada para não cortá-las
+  const parallax = item.secao ? '' : 'data-px="-0.07"';
+  return `<div class="cartao">
+    <button type="button" class="cartao__abrir" data-item="${item.id}" aria-label="${video ? 'Assistir' : 'Ampliar'}: ${item.titulo}">
+      <img src="${fotoUrl(item.foto, larguras(item.foto)[0])}" srcset="${fotoSrcset(item.foto)}" sizes="(min-width: 700px) 380px, 160px" width="${foto.w}" height="${foto.h}" loading="lazy" decoding="async" alt="" style="object-position:${item.pos}" ${parallax}>
+      ${video ? '<span class="cartao__video"><svg aria-hidden="true"><use href="#i-play"/></svg></span>' : ''}
+      <span class="cartao__legenda"><b>${item.titulo}</b></span>
+    </button>
+    <button type="button" class="redondo redondo--fav cartao__fav" data-fav="${item.id}" aria-pressed="false" aria-label="Favoritar ${item.titulo}"><svg aria-hidden="true"><use href="#i-coracao"/></svg></button>
+  </div>`;
 }
 
 function desenhar() {
-  const grade = $('bento');
-  const botao = $('ver-todos');
-  lista = filtrar(PORTFOLIO, filtroAtual, CONFIG.secoes);
+  const grade = $('galeria');
+  listaGaleria = filtrar(PORTFOLIO, filtroAtual, CONFIG.secoes);
   const filtrado = filtroAtual !== 'todos';
-  grade.classList.toggle('filtrado', filtrado);
-  grade.innerHTML = lista.map(htmlDoItem).join('');
-  const minimo = window.matchMedia('(min-width: 900px)').matches ? VISIVEIS_DESKTOP : VISIVEIS_CELULAR;
-  botao.parentElement.hidden = filtrado || lista.length <= minimo;
-  avisar('layout:mudou');
+  grade.classList.toggle('filtrada', filtrado);
+  grade.innerHTML = listaGaleria.map(htmlDoItem).join('');
+  $('ver-todos').parentElement.hidden = filtrado || listaGaleria.length <= VISIVEIS;
+  sincronizarFavoritos();
+  observarParallax(grade);
 }
 
 function montarFiltros() {
@@ -58,12 +60,13 @@ function midiaDoItem(item) {
     video.poster = fotoMaior(item.foto);
     video.src = item.video;
     video.setAttribute('aria-label', item.titulo);
-    // Se o navegador bloquear o autoplay com som, o visitante usa o botão de play.
+    // se o navegador bloquear o autoplay com som, o visitante usa o botão de play
     video.play()?.catch(() => {});
     return video;
   }
   const img = new Image();
-  img.sizes = '(min-width: 860px) 60vw, 100vw';
+  img.dataset.id = item.foto;
+  img.sizes = '(min-width: 860px) 640px, 100vw';
   img.srcset = fotoSrcset(item.foto);
   img.src = fotoMaior(item.foto);
   img.alt = FOTOS[item.foto].alt;
@@ -77,53 +80,39 @@ function mostrar(id) {
   $('lb-midia').replaceChildren(midiaDoItem(item));
   $('lb-titulo').textContent = item.titulo;
   $('lb-legenda').textContent = item.legenda;
-  $('lb-contador').textContent = `${lista.findIndex((i) => i.id === item.id) + 1} de ${lista.length}`;
+  $('lb-contador').textContent = `${listaAberta.findIndex((i) => i.id === item.id) + 1} de ${listaAberta.length}`;
+  const coracao = document.querySelector('[data-lb="favorito"]');
+  coracao.dataset.fav = item.id;
+  coracao.setAttribute('aria-label', `Favoritar ${item.titulo}`);
+  sincronizarFavoritos();
   atualizarLinks();
 }
 
-function abrir(id) {
+/** Abre o visualizador; fora da galeria filtrada, navega por todos os cenários. */
+export function abrirCenario(id) {
   const dialogo = $('lightbox');
+  if (!dialogo || !itemPorId(PORTFOLIO, id)) return;
+  listaAberta = listaGaleria.some((i) => i.id === id) ? listaGaleria : filtrar(PORTFOLIO, 'todos', CONFIG.secoes);
   mostrar(id);
   if (dialogo.open) return;
   dialogo.showModal();
   document.documentElement.style.overflow = 'hidden';
-  avisar('modal:aberto');
-}
-
-function aoFechar() {
-  $('lb-midia').replaceChildren(); // para o vídeo
-  document.documentElement.style.overflow = '';
-  avisar('modal:fechado');
 }
 
 function andar(passo) {
-  const proximo = vizinho(lista, itemAberto, passo);
+  const proximo = vizinho(listaAberta, itemAberto, passo);
   if (proximo) mostrar(proximo.id);
 }
 
-function ligarVisualizador() {
-  const dialogo = $('lightbox');
-  dialogo.addEventListener('close', aoFechar);
-  dialogo.addEventListener('click', (e) => {
-    if (e.target === dialogo) return dialogo.close(); // clique no fundo
-    const acao = e.target.closest('[data-lb]')?.dataset.lb;
-    if (acao === 'fechar') dialogo.close();
-    else if (acao === 'ant') andar(-1);
-    else if (acao === 'prox') andar(1);
-    else if (acao === 'tema') {
-      aplicarTema(temaPorId(itemPorId(PORTFOLIO, itemAberto).tema).id);
-      dialogo.close();
-    }
-    return undefined;
-  });
-  dialogo.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'VIDEO') return;
-    if (e.key === 'ArrowLeft') andar(-1);
-    if (e.key === 'ArrowRight') andar(1);
-  });
+function ligarDeslize() {
   let inicioX = null;
   const midia = $('lb-midia');
-  midia.addEventListener('pointerdown', (e) => { inicioX = e.target.tagName === 'VIDEO' ? null : e.clientX; });
+  midia.addEventListener('pointerdown', (e) => {
+    // segundo dedo (pinça) ou foto ampliada: o gesto é de zoom, não de trocar de foto
+    const zoom = !e.isPrimary || (window.visualViewport?.scale ?? 1) > 1.05;
+    inicioX = zoom || e.target.tagName === 'VIDEO' ? null : e.clientX;
+  });
+  midia.addEventListener('pointercancel', () => { inicioX = null; });
   midia.addEventListener('pointerup', (e) => {
     if (inicioX === null) return;
     const dx = e.clientX - inicioX;
@@ -132,26 +121,46 @@ function ligarVisualizador() {
   });
 }
 
+function ligarVisualizador() {
+  const dialogo = $('lightbox');
+  dialogo.addEventListener('close', () => {
+    $('lb-midia').replaceChildren(); // para o vídeo
+    document.documentElement.style.overflow = '';
+  });
+  dialogo.addEventListener('click', (e) => {
+    const acao = e.target.closest('[data-lb]')?.dataset.lb;
+    if (e.target === dialogo || acao === 'fechar') dialogo.close();
+    else if (acao === 'ant') andar(-1);
+    else if (acao === 'prox') andar(1);
+  });
+  dialogo.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'VIDEO') return;
+    if (e.key === 'ArrowLeft') andar(-1);
+    if (e.key === 'ArrowRight') andar(1);
+  });
+  ligarDeslize();
+}
+
 function ligarVerTodos() {
   const botao = $('ver-todos');
   botao.addEventListener('click', () => {
-    const aberto = $('bento').classList.toggle('aberto');
-    botao.setAttribute('aria-expanded', String(aberto));
-    botao.textContent = aberto ? 'Mostrar menos' : 'Ver todos os cenários';
-    if (!aberto) $('cenarios').scrollIntoView({ block: 'start' });
-    avisar('layout:mudou');
+    const aberta = $('galeria').classList.toggle('aberta');
+    botao.setAttribute('aria-expanded', String(aberta));
+    botao.textContent = aberta ? 'Mostrar menos' : 'Ver todos os cenários';
+    if (!aberta) $('cenarios').scrollIntoView({ block: 'start' });
+    observarParallax($('galeria'));
   });
 }
 
 export function iniciarPortfolio() {
-  if (!$('bento')) return;
+  if (!$('galeria')) return;
   registrarProvedor('portfolio', () => wa.mensagemCenario(itemPorId(PORTFOLIO, itemAberto)?.titulo ?? 'do portfólio'));
   montarFiltros();
   desenhar();
   ligarVerTodos();
   ligarVisualizador();
-  $('bento').addEventListener('click', (e) => {
-    const bloco = e.target.closest('[data-item]');
-    if (bloco) abrir(bloco.dataset.item);
+  document.addEventListener('click', (e) => {
+    const alvo = e.target.closest('[data-item], [data-abrir]');
+    if (alvo) abrirCenario(alvo.dataset.item ?? alvo.dataset.abrir);
   });
 }

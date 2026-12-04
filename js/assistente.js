@@ -48,7 +48,7 @@ function carregarRascunho() {
       ...estado,
       ocasiao: ocasiaoPorId(bruto.ocasiao) ? bruto.ocasiao : '',
       numero: String(bruto.numero ?? '').slice(0, 3),
-      data: typeof bruto.data === 'string' ? bruto.data : '',
+      data: wa.dataUtil(bruto.data), // um rascunho antigo não traz de volta uma data que já passou
       semData: Boolean(bruto.semData),
       convidados: Number.isFinite(convidados) ? Math.min(300, Math.max(10, convidados)) : 50,
       pecas: Array.isArray(bruto.pecas) ? new Set(bruto.pecas.filter((id) => validas.has(id))) : estado.pecas,
@@ -102,7 +102,7 @@ function montarOpcoes() {
     .map((p) => `<label class="opcao"><input type="checkbox" name="peca" value="${p.id}"><span>${p.nome}</span></label>`)
     .join('');
   const passos = formulario.querySelector('#passos');
-  passos.innerHTML = Array.from({ length: TOTAL_PASSOS }, (_, i) => `<li style="--n:${i}" aria-label="Passo ${i + 1} de ${TOTAL_PASSOS}"></li>`).join('');
+  passos.innerHTML = Array.from({ length: TOTAL_PASSOS }, (_, i) => `<li aria-label="Passo ${i + 1} de ${TOTAL_PASSOS}"></li>`).join('');
   formulario.querySelector('#data').min = wa.hojeISO();
 }
 
@@ -115,7 +115,9 @@ function sincronizarCampos() {
   marcar('tema', estado.tema);
   formulario.querySelectorAll('input[name="peca"]').forEach((el) => { el.checked = estado.pecas.has(el.value); });
   formulario.querySelector('#numero').value = estado.numero;
-  formulario.querySelector('#data').value = estado.data;
+  const campoData = formulario.querySelector('#data');
+  // reescrever o mesmo valor atrapalha quem ainda está digitando a data
+  if (campoData.value !== estado.data) campoData.value = estado.data;
   formulario.querySelector('#data').disabled = estado.semData;
   formulario.querySelector('#data-indefinida').checked = estado.semData;
   formulario.querySelector('#convidados').value = String(estado.convidados);
@@ -235,6 +237,8 @@ function aoMudar(evento) {
 export function iniciarAssistente() {
   formulario = document.getElementById('assistente');
   if (!formulario) return;
+  // o clima salvo ou vindo do link (?tema=) só existe depois de iniciarTemas()
+  estado = { ...estado, tema: temaAtual().id };
   carregarRascunho();
   montarOpcoes();
   sincronizarCampos();
@@ -250,12 +254,6 @@ export function iniciarAssistente() {
   formulario.querySelector('#enviar-pedido').addEventListener('click', (e) => {
     const caixa = e.currentTarget.getBoundingClientRect();
     soltarConfete({ x: caixa.left + caixa.width / 2, y: caixa.top, n: 90 });
-  });
-  document.addEventListener('tema:mudou', ({ detail }) => {
-    if (estado.tema === 'outro' || estado.tema === detail.tema.id) return;
-    estado = { ...estado, tema: detail.tema.id };
-    sincronizarCampos();
-    emitirCenario();
   });
   emitirCenario();
 }

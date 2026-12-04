@@ -3,24 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Krislei Decorações | Aluguel de decorações para festas — aniversário, chá de bebê e 15 anos</title>
-  <meta name="description" content="Aluguel de decorações para aniversário, chá de bebê e 15 anos: painéis, arcos de balões, cilindros e neon. Monte o seu cenário e chame no WhatsApp.">
-  <meta name="theme-color" content="#FFF7F1">
-  <script>
-    /* Preloader só na 1ª visita da sessão e sem movimento reduzido; some sozinho se algo falhar. */
-    try {
-      if (!sessionStorage.getItem('krislei:visto') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('com-loader');
-        setTimeout(function () { document.documentElement.classList.remove('com-loader'); }, 3500);
-      }
-    } catch (e) { /* sem armazenamento: segue sem preloader */ }
-  </script>
+  <title>Krislei Decorações | Aluguel de decorações para aniversário, chá de bebê e 15 anos</title>
+  <meta name="description" content="Aluguel de decorações para aniversário, chá de bebê e 15 anos: painéis, arcos de balões, cilindros e neon. Escolha o cenário e chame no WhatsApp.">
+  <meta name="theme-color" content="#7C1D4E">
+  <link rel="canonical" href="https://krislei-decoracoes.vercel.app/">
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Krislei Decorações — a sua festa merece um cenário de sonho">
-  <meta property="og:description" content="Aluguel de decorações para aniversários, chá de bebê, 15 anos e muito mais. Monte o seu cenário em 3D e peça pelo WhatsApp.">
+  <meta property="og:title" content="Krislei Decorações: a sua festa merece um cenário de sonho">
+  <meta property="og:description" content="Aluguel de decorações para aniversários, chá de bebê, 15 anos e mais. Escolha o cenário e peça pelo WhatsApp.">
   <meta property="og:url" content="https://krislei-decoracoes.vercel.app/">
   <meta property="og:image" content="https://krislei-decoracoes.vercel.app/assets/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -29,25 +21,21 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Nunito:wght@400;600;800;900&family=Pinyon+Script&display=swap">
-  <link rel="preload" as="image" fetchpriority="high"
-        imagesrcset="assets/otimizado/04-480.webp 480w, assets/otimizado/04-960.webp 960w, assets/otimizado/04-full.webp 1080w"
-        imagesizes="(min-width: 900px) 40vw, 80vw">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400;600;800&family=Pinyon+Script&display=swap">
+  <link rel="preload" as="image" href="assets/otimizado/04-480.webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/tokens.css?v=3">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/componentes.css?v=3">
-  <link rel="stylesheet" href="css/secoes.css?v=3">
-  <link rel="stylesheet" href="css/secoes-2.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/contato.css?v=4">
+  <link rel="stylesheet" href="css/hero.css?v=4">
+  <link rel="stylesheet" href="css/portfolio.css?v=4">
+  <link rel="stylesheet" href="css/secoes.css?v=4">
+  <link rel="stylesheet" href="css/estudio.css?v=4">
 
   <script type="importmap">
   {
     "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
-      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
-      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
-      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs"
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
     }
   }
   </script>
@@ -57,15 +45,10 @@
   </script>
 </head>
 <body>
-  <!-- Ícones reutilizáveis -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
     <symbol id="i-balao" viewBox="0 0 24 24"><path d="M12 1.5c3.8 0 6.5 3 6.5 6.7 0 3.9-2.8 7-6.5 8.2-3.7-1.2-6.5-4.3-6.5-8.2C5.5 4.5 8.2 1.5 12 1.5z"/><path d="M12 16.4l-1.4 2h2.8z"/><path d="M12 18.6c0 2-1.6 2.4-1.6 3.9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol>
-    <symbol id="i-borboleta" viewBox="0 0 64 64"><path d="M32 30C26 10 8 6 6 18c-1 9 9 14 26 12zM32 34C26 54 12 58 10 48c-1-7 8-12 22-14zM32 30c6-20 24-24 26-12 1 9-9 14-26 12zM32 34c6 20 20 24 22 14 1-7-8-12-22-14z"/><rect x="30.5" y="22" width="3" height="22" rx="1.5"/></symbol>
-    <symbol id="i-margarida" viewBox="0 0 64 64"><g fill="var(--a3)" stroke="rgba(0,0,0,.08)" stroke-width="1"><ellipse cx="32" cy="14" rx="7" ry="13"/><ellipse cx="32" cy="14" rx="7" ry="13" transform="rotate(45 32 32)"/><ellipse cx="32" cy="14" rx="7" ry="13" transform="rotate(90 32 32)"/><ellipse cx="32" cy="14" rx="7" ry="13" transform="rotate(135 32 32)"/><ellipse cx="32" cy="14" rx="7" ry="13" transform="rotate(180 32 32)"/><ellipse cx="32" cy="14" rx="7" ry="13" transform="rotate(225 32 32)"/><ellipse cx="32" cy="14" rx="7" ry="13" transform="rotate(270 32 32)"/><ellipse cx="32" cy="14" rx="7" ry="13" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="9" fill="#F8D94A"/></symbol>
-    <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></symbol>
-    <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 21S2.5 15 2.5 8.6c0-3.1 2.3-5.1 4.9-5.1 2 0 3.6 1.1 4.6 2.8 1-1.7 2.6-2.8 4.6-2.8 2.6 0 4.9 2 4.9 5.1C21.5 15 12 21 12 21z"/></symbol>
-    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M12 4v15m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20.3S3.2 15 3.2 8.9c0-2.8 2.1-4.9 4.6-4.9 1.8 0 3.3 1 4.2 2.6.9-1.6 2.4-2.6 4.2-2.6 2.5 0 4.6 2.1 4.6 4.9 0 6.1-8.8 11.4-8.8 11.4z"/></symbol>
     <symbol id="i-esq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-dir" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
@@ -77,151 +60,119 @@
     <symbol id="i-compartilhar" viewBox="0 0 24 24"><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></symbol>
     <symbol id="i-fone" viewBox="0 0 24 24"><path d="M6.6 3.5l2.7-.6 1.6 4-1.9 1.3a11 11 0 005.3 5.3l1.3-1.9 4 1.6-.6 2.7a2 2 0 01-2 1.6A16 16 0 014.9 5.5a2 2 0 011.7-2z" fill="currentColor"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-fotos" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0114 0v11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="i-pista" viewBox="0 0 24 24"><path d="M7 7h10l4 12H3zM5 13h14M12 7v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cubo" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-duvida" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   </svg>
 
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <div id="aviso-dev" class="aviso-dev" role="alert" hidden>Preencha o WhatsApp em js/config.js</div>
-  <div class="progresso" aria-hidden="true"><i class="progresso__barra"></i><svg class="progresso__balao"><use href="#i-balao"/></svg></div>
-  <div id="loader" class="loader" aria-hidden="true">
-    <svg class="loader__balao" viewBox="0 0 24 24"><use href="#i-balao"/></svg>
-    <p>Preparando a sua festa…</p>
-  </div>
-  <div class="fundo" id="fundo" aria-hidden="true"></div>
 
-  <!-- ============ TOPO (número do WhatsApp sempre visível) ============ -->
-  <header class="topo">
-    <a class="logo" href="#topo" aria-label="Krislei Decorações — início">
-      <svg class="logo__icone" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 46V20C4 9 11 2 20 2s16 7 16 18v26z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="20" cy="22" r="7" fill="var(--a1)"/><circle cx="26" cy="15" r="4" fill="var(--a2)"/></svg>
-      <span class="logo__texto"><b>Krislei</b><small>decorações</small></span>
-    </a>
+  <header class="topo" id="barra-topo">
+    <a class="logo" href="#topo"><b>Krislei</b><small>decorações</small></a>
     <nav class="menu" aria-label="Principal">
-      <a href="#cenarios">Portfólio</a>
+      <a href="#cenarios">Cenários</a>
+      <a href="#pista" data-secao="pistaLed">Pista de LED</a>
       <a href="#monte">Monte em 3D</a>
       <a href="#historia">História</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="wa-pilula" data-wa="geral" data-wa-origem="header" href="https://wa.me/5548988690917" target="_blank" rel="noopener">
-      <svg aria-hidden="true"><use href="#i-wa"/></svg>
-      <span class="wa-pilula__txt"><small>WhatsApp</small><b data-wa-numero>(48) 98869-0917</b></span>
+    <a class="topo__zap" data-wa="geral" data-wa-origem="header" href="https://wa.me/5548988690917" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg><b data-wa-numero>(48) 98869-0917</b>
     </a>
+    <div class="progresso" aria-hidden="true"><i id="progresso"></i></div>
   </header>
 
-  <a class="wa-barra" data-wa="geral" data-wa-origem="barra" href="https://wa.me/5548988690917" target="_blank" rel="noopener">
-    <svg aria-hidden="true"><use href="#i-wa"/></svg>
-    <span>Chamar no WhatsApp <b data-wa-numero>(48) 98869-0917</b></span>
-  </a>
-  <a class="wa-fab" data-wa="geral" data-wa-origem="fab" href="https://wa.me/5548988690917" target="_blank" rel="noopener">
-    <span class="wa-fab__rotulo">Fale com a Krislei · <b data-wa-numero>(48) 98869-0917</b></span>
-    <span class="wa-fab__icone"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
-  </a>
-
-  <aside class="conversa" id="conversa" aria-label="Ajuda para começar o pedido" hidden>
-    <button type="button" class="conversa__fechar" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
-    <p class="conversa__nome"><span class="conversa__avatar" aria-hidden="true">K</span><b>Krislei Decorações</b></p>
-    <p class="conversa__msg">Oi! Que festa você está planejando?</p>
-    <div class="conversa__opcoes">
-      <a data-wa="ocasiao" data-ocasiao="Aniversário" data-wa-origem="conversa" href="https://wa.me/5548988690917" target="_blank" rel="noopener">Aniversário</a>
-      <a data-wa="ocasiao" data-ocasiao="Chá de bebê" data-wa-origem="conversa" href="https://wa.me/5548988690917" target="_blank" rel="noopener">Chá de bebê</a>
-      <a data-wa="ocasiao" data-ocasiao="15 anos" data-wa-origem="conversa" href="https://wa.me/5548988690917" target="_blank" rel="noopener">15 anos</a>
-      <a data-wa="ocasiao" data-ocasiao="outra comemoração" data-wa-origem="conversa" href="https://wa.me/5548988690917" target="_blank" rel="noopener">Outra</a>
-    </div>
-  </aside>
-
   <main id="conteudo">
-    <!-- ============ HERO ============ -->
+    <!-- ============ PALCO GIRATÓRIO ============ -->
     <section class="hero" id="topo" aria-labelledby="hero-titulo">
-      <div class="hero__fundo" aria-hidden="true"><i class="blob blob--1"></i><i class="blob blob--2"></i><i class="blob blob--3"></i></div>
+      <div class="guirlanda" id="guirlanda" aria-hidden="true" data-px="-0.16"></div>
       <div class="hero__grade container">
         <div class="hero__texto">
-          <p class="selo-topo reveal"><span class="selo-topo__ponto" aria-hidden="true"></span>Aluguel de decorações para festas</p>
-          <h1 id="hero-titulo" class="reveal">Sua festa merece um cenário de <em class="script">sonho<svg class="sublinhado" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c40-8 90-8 194-2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
-          <p class="hero__sub reveal">Painéis, arcos de balões, cilindros e neon, com carinho em cada detalhe, para aniversários, chá de bebê, 15 anos e todas as datas especiais.</p>
-          <div class="hero__cta reveal">
+          <h1 id="hero-titulo">Sua festa merece um cenário de sonho</h1>
+          <p class="hero__sub">Aluguel de decorações para aniversário, chá de bebê, 15 anos e todas as datas especiais.</p>
+          <div class="hero__cta">
             <a class="btn btn--wa btn--grande" data-wa="geral" data-wa-origem="hero" href="https://wa.me/5548988690917" target="_blank" rel="noopener">
               <svg aria-hidden="true"><use href="#i-wa"/></svg>
               <span class="btn__texto">Chamar no WhatsApp<small data-wa-numero>(48) 98869-0917</small></span>
             </a>
-            <a class="btn btn--leve btn--grande" href="#monte">Montar em 3D <svg class="btn__seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+            <a class="btn btn--vidro btn--grande" href="#monte"><svg aria-hidden="true"><use href="#i-cubo"/></svg>Montar em 3D</a>
           </div>
-          <ul class="selos reveal" aria-label="Ocasiões atendidas">
-            <li>Aniversários</li><li>Chá de bebê</li><li>15 anos</li><li data-secao="pistaLed">Pista de LED</li>
-          </ul>
         </div>
 
-        <div class="hero__arcos" data-hero-arcos>
-          <figure class="arco arco--esq" data-parallax="0.10"><img data-foto="02" data-slot="esq" data-sizes="(min-width: 900px) 20vw, 28vw" loading="eager" decoding="async" alt=""></figure>
-          <figure class="arco arco--centro" data-parallax="0.22">
-            <img data-slot="centro" src="assets/otimizado/04-960.webp"
-                 srcset="assets/otimizado/04-480.webp 480w, assets/otimizado/04-960.webp 960w, assets/otimizado/04-full.webp 1080w"
-                 sizes="(min-width: 900px) 40vw, 80vw" width="1080" height="1075" fetchpriority="high" decoding="async"
-                 alt="Cenário de margaridas em rosa e amarelo com neon “1”, painel redondo florido, margaridas gigantes de MDF e arco de balões pastel">
-          </figure>
-          <figure class="arco arco--dir" data-parallax="0.15"><img data-foto="03" data-slot="dir" data-sizes="(min-width: 900px) 20vw, 28vw" loading="eager" decoding="async" alt=""></figure>
-          <div class="selo-giratorio" data-parallax="0.3" aria-hidden="true">
-            <svg viewBox="0 0 120 120" class="selo-giratorio__texto"><defs><path id="circulo" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circulo" textLength="283">aniversário ✦ chá de bebê ✦ 15 anos ✦ festas ✦</textPath></text></svg>
-            <svg class="selo-giratorio__icone" viewBox="0 0 24 24"><use href="#i-balao"/></svg>
+        <div class="vitrine">
+          <div class="giro" id="giro" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Cenários em destaque. Arraste ou use as setas para girar.">
+            <div class="giro__anel" id="giro-anel">
+              <!-- primeiro painel direto no HTML: aparece antes do JavaScript e é a imagem principal -->
+              <button type="button" class="giro__painel"><img src="assets/otimizado/04-480.webp" width="1080" height="1075" alt="Cenário de margaridas em rosa e amarelo com neon “1” e arco de balões pastel" fetchpriority="high"></button>
+            </div>
           </div>
-          <a class="cartao-3d" href="#monte">
-            <span class="cartao-3d__cubo" aria-hidden="true">3D</span>
-            <span><b>Monte o seu cenário</b><small>gire, escolha e peça</small></span>
-          </a>
+          <div class="vitrine__rodape">
+            <div class="giro__legenda">
+              <button type="button" class="redondo" data-giro="ant" aria-label="Cenário anterior"><svg aria-hidden="true"><use href="#i-esq"/></svg></button>
+              <p class="giro__nome" aria-live="polite"><b id="giro-titulo">Margaridas em rosa e amarelo</b><span>Arraste para girar</span></p>
+              <button type="button" class="redondo" data-giro="prox" aria-label="Próximo cenário"><svg aria-hidden="true"><use href="#i-dir"/></svg></button>
+            </div>
+            <div class="giro__acoes">
+              <a class="btn btn--claro" data-wa="giro" data-wa-origem="giro" href="https://wa.me/5548988690917" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero um assim</a>
+              <button type="button" class="redondo redondo--fav" id="giro-fav" aria-pressed="false" aria-label="Guardar nos favoritos"><svg aria-hidden="true"><use href="#i-coracao"/></svg></button>
+              <button type="button" class="redondo" data-giro="auto" aria-label="Pausar o giro automático"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div class="hero__ornamentos" aria-hidden="true">
-        <svg class="orn orn--borboleta" data-orn="0.35" style="color:var(--a2)"><use href="#i-borboleta"/></svg>
-        <svg class="orn orn--margarida" data-orn="0.55"><use href="#i-margarida"/></svg>
-        <svg class="orn orn--borboleta2" data-orn="0.45" style="color:var(--a1)"><use href="#i-borboleta"/></svg>
-      </div>
-      <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
-      <div id="guirlanda-fallback" class="guirlanda-fallback" aria-hidden="true"></div>
-      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     </section>
 
-    <!-- ============ FAIXA ============ -->
-    <section class="faixa" aria-label="Ocasiões e peças">
-      <div class="faixa__linha"><div class="faixa__trilho" id="marquee-1"></div></div>
-      <div class="faixa__linha faixa__linha--2" aria-hidden="true"><div class="faixa__trilho" id="marquee-2"></div></div>
-    </section>
+    <div class="faixa" aria-hidden="true"><div class="faixa__trilho" id="faixa-trilho"></div></div>
 
-    <!-- ============ PORTFÓLIO ============ -->
+    <!-- ============ CENÁRIOS ============ -->
     <section class="secao portfolio" id="cenarios" aria-labelledby="portfolio-titulo">
       <div class="container">
-        <header class="cab cab--dupla reveal">
-          <div>
-            <p class="eyebrow">Portfólio</p>
-            <h2 id="portfolio-titulo">Escolha o <em class="script">clima</em> da sua festa</h2>
-          </div>
-          <p>Fotos e vídeos de festas decoradas pela Krislei. Toque numa paleta para ver a página mudar de cor; toque numa foto para ampliar.</p>
+        <header class="cab">
+          <h2 id="portfolio-titulo">Escolha o cenário da sua festa</h2>
+          <p>Toque para ampliar e marque o coração nos que você amar. Depois é só mandar a lista no WhatsApp.</p>
         </header>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar cenários"></div>
+        <div class="galeria" id="galeria"></div>
+        <noscript><p style="text-align:center">Ative o JavaScript para ver as fotos e o carrossel. Para falar com a Krislei, é só tocar no botão do WhatsApp.</p></noscript>
+        <div class="galeria__mais"><button type="button" class="btn btn--contorno" id="ver-todos" aria-expanded="false" aria-controls="galeria">Ver todos os cenários</button></div>
 
-        <div class="clima reveal">
-          <div class="paletas" id="paletas" role="radiogroup" aria-label="Escolha o clima da festa"></div>
-          <p class="clima__texto" aria-live="polite"><b data-tema-nome>Algodão-doce</b> <span data-tema-frase>Rosa, lilás e verde-água: o clima mais doce de todos.</span>
-            <a class="clima__link" data-wa="tema" data-wa-origem="tema-ativo" href="https://wa.me/5548988690917" target="_blank" rel="noopener">Quero este clima</a></p>
-        </div>
-
-        <div class="filtros reveal" id="filtros" role="group" aria-label="Filtrar cenários"></div>
-        <div class="bento" id="bento"></div>
-        <div class="bento__mais"><button type="button" class="btn btn--leve" id="ver-todos" aria-expanded="false" aria-controls="bento">Ver todos os cenários</button></div>
-
-        <div class="pecas-faixa reveal">
+        <div class="pecas">
           <h3>O que você pode alugar</h3>
           <ul id="pecas-chips"></ul>
         </div>
       </div>
     </section>
 
+    <!-- ============ PISTA DE LED ============ -->
+    <section class="pista" id="pista" data-secao="pistaLed" aria-labelledby="pista-titulo">
+      <div class="container cab">
+        <h2 id="pista-titulo">Uma pista que brilha como um céu estrelado</h2>
+        <p>Passe o dedo ou o mouse no piso e veja as luzes acenderem.</p>
+      </div>
+      <canvas class="pista__tela" id="pista-tela" role="img" aria-label="Simulação de uma pista de LED que acende onde você toca"></canvas>
+      <div class="container pista__acoes">
+        <button type="button" class="pista__foto" data-abrir="led">
+          <img src="assets/otimizado/08-480.webp" width="899" height="1599" loading="lazy" decoding="async" alt="">
+          <span>Ver a foto de verdade</span>
+        </button>
+        <a class="btn btn--wa btn--grande" data-wa="pista" data-wa-origem="pista" href="https://wa.me/5548988690917" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg>
+          <span class="btn__texto">Quero a pista de LED<small data-wa-numero>(48) 98869-0917</small></span>
+        </a>
+      </div>
+    </section>
+
     <!-- ============ ESTÚDIO 3D ============ -->
     <section class="secao monte" id="monte" aria-labelledby="monte-titulo">
       <div class="container">
-        <header class="cab reveal">
-          <p class="eyebrow">Estúdio 3D</p>
-          <h2 id="monte-titulo">Monte o seu <em class="script">cenário</em></h2>
+        <header class="cab">
+          <h2 id="monte-titulo">Monte o seu cenário em 3D</h2>
           <p>Gire o cenário, escolha cores e peças e envie o pedido pronto no WhatsApp.</p>
         </header>
         <div class="monte__grade">
-          <div class="palco reveal" id="palco">
+          <div class="palco" id="palco">
             <canvas id="palco-canvas" tabindex="0" role="img" aria-label="Pré-visualização 3D do seu cenário. Arraste ou use as setas para girar; teclas mais e menos aproximam; Home volta ao início."></canvas>
             <img class="palco__fallback" id="palco-fallback" alt="" hidden>
             <p class="palco__dica" id="palco-dica" aria-hidden="true">Arraste para girar</p>
@@ -236,7 +187,7 @@
             </div>
           </div>
 
-          <form class="assistente reveal" id="assistente" novalidate aria-label="Assistente para montar o cenário">
+          <form class="assistente" id="assistente" novalidate aria-label="Assistente para montar o cenário">
             <ol class="passos" id="passos" aria-label="Progresso"></ol>
             <fieldset class="passo" data-passo="1">
               <legend>Qual é a ocasião?</legend>
@@ -244,8 +195,8 @@
               <label class="campo" id="campo-numero" hidden><span>Qual número vai no neon? (idade)</span><input type="number" id="numero" min="0" max="120" inputmode="numeric" placeholder="Ex.: 1"></label>
             </fieldset>
             <fieldset class="passo" data-passo="2" hidden>
-              <legend>Qual clima você quer?</legend>
-              <div class="opcoes opcoes--temas" id="opcoes-tema"></div>
+              <legend>Quais cores você quer?</legend>
+              <div class="opcoes" id="opcoes-tema"></div>
             </fieldset>
             <fieldset class="passo" data-passo="3" hidden>
               <legend>Quais peças você quer?</legend>
@@ -264,13 +215,13 @@
                 <a class="btn btn--wa btn--grande" id="enviar-pedido" data-wa="assistente" data-wa-origem="assistente" href="https://wa.me/5548988690917" target="_blank" rel="noopener">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="btn__texto">Enviar pedido<small data-wa-numero>(48) 98869-0917</small></span>
                 </a>
-                <button type="button" class="btn btn--leve" id="compartilhar"><svg aria-hidden="true"><use href="#i-compartilhar"/></svg>Mostrar para a família</button>
+                <button type="button" class="btn btn--contorno" id="compartilhar"><svg aria-hidden="true"><use href="#i-compartilhar"/></svg>Mostrar para a família</button>
               </div>
               <p class="resumo__nota">Sem compromisso: a Krislei responde com os detalhes e o orçamento.</p>
             </div>
             <p class="erro" id="assistente-erro" role="alert"></p>
             <div class="assistente__nav">
-              <button type="button" class="btn btn--leve" id="btn-voltar" hidden>Voltar</button>
+              <button type="button" class="btn btn--contorno" id="btn-voltar" hidden>Voltar</button>
               <button type="button" class="btn btn--primario" id="btn-proximo">Continuar</button>
             </div>
           </form>
@@ -279,57 +230,55 @@
     </section>
 
     <!-- ============ HISTÓRIA ============ -->
-    <section class="historia secao--escura" id="historia" aria-labelledby="historia-titulo">
+    <section class="historia" id="historia" aria-labelledby="historia-titulo">
       <div class="container historia__grade">
         <div class="historia__lado">
-          <figure class="historia__arco reveal"><img data-foto="07" data-sizes="(min-width: 900px) 28vw, 60vw" loading="lazy" decoding="async"></figure>
-          <ol class="linha-tempo" id="linha-tempo" aria-label="Linha do tempo">
+          <figure class="historia__arco"><img src="assets/otimizado/07-480.webp" data-foto="07" data-sizes="(min-width: 900px) 340px, 160px" data-px="0.08" loading="lazy" decoding="async" alt=""></figure>
+          <ol class="linha-tempo" aria-label="Linha do tempo">
             <li><b>12 anos</b><span>A primeira decoração, para a filha</span></li>
             <li><b>Família</b><span>As festas dos familiares</span></li>
             <li><b>Hoje</b><span>Um sonho, um trabalho, uma realização</span></li>
           </ol>
         </div>
         <article class="historia__texto">
-          <p class="eyebrow">Nossa história</p>
-          <h2 id="historia-titulo">Tudo começou com uma festa de aniversário… e se transformou em uma <em class="script">paixão</em>!</h2>
-          <p class="linhas">Minha história no mundo da decoração começou de uma maneira muito especial: no aniversário de 12 anos da minha filha. Na época, aluguei um pegue e monte e resolvi eu mesma decorar a festa.</p>
-          <p class="linhas">O que eu não imaginava era que, naquele dia, descobriria algo que faria meus olhos brilharem!</p>
-          <p class="linhas">Enquanto preparava cada detalhe, fui me apaixonando por aquele universo. Olhei para tudo e pensei:</p>
-          <blockquote class="historia__citacao"><span class="marca">“Eu gosto disso! É isso que eu quero fazer!”</span></blockquote>
+          <h2 id="historia-titulo">Tudo começou com uma festa de aniversário… e se transformou em uma paixão!</h2>
+          <p>Minha história no mundo da decoração começou de uma maneira muito especial: no aniversário de 12 anos da minha filha. Na época, aluguei um pegue e monte e resolvi eu mesma decorar a festa.</p>
+          <p>O que eu não imaginava era que, naquele dia, descobriria algo que faria meus olhos brilharem!</p>
+          <p>Enquanto preparava cada detalhe, fui me apaixonando por aquele universo. Olhei para tudo e pensei:</p>
+          <blockquote class="historia__citacao">“Eu gosto disso! É isso que eu quero fazer!”</blockquote>
           <div class="historia__resto" id="historia-resto">
             <div>
-              <p class="linhas">Foi então que comecei a decorar as festas dos familiares, colocando carinho, dedicação e amor em cada montagem. Aos poucos, fui aprendendo, criando, evoluindo e acreditando cada vez mais no meu potencial.</p>
-              <p class="linhas">E o que começou com uma simples decoração para comemorar os 12 anos da minha filha foi tomando proporções muito maiores do que eu poderia imaginar.</p>
-              <p class="linhas">Hoje, olho para trás e vejo o quanto fui além daquele primeiro passo. Aquela paixão que nasceu em uma festa se transformou em um sonho, em um trabalho e em uma realização!</p>
-              <blockquote class="historia__final"><span class="marca">Porque, às vezes, os maiores sonhos começam de uma maneira simples, dentro da nossa própria casa.</span></blockquote>
-              <p class="linhas">E essa é apenas uma parte da minha história… Que venham muitos cenários, muitas festas e muitos sonhos para realizar!</p>
-              <svg class="assinatura" viewBox="0 0 220 70" role="img" aria-label="Assinatura: Krislei"><text x="4" y="52" class="assinatura__texto">— Krislei</text></svg>
+              <p>Foi então que comecei a decorar as festas dos familiares, colocando carinho, dedicação e amor em cada montagem. Aos poucos, fui aprendendo, criando, evoluindo e acreditando cada vez mais no meu potencial.</p>
+              <p>E o que começou com uma simples decoração para comemorar os 12 anos da minha filha foi tomando proporções muito maiores do que eu poderia imaginar.</p>
+              <p>Hoje, olho para trás e vejo o quanto fui além daquele primeiro passo. Aquela paixão que nasceu em uma festa se transformou em um sonho, em um trabalho e em uma realização!</p>
+              <blockquote class="historia__final">Porque, às vezes, os maiores sonhos começam de uma maneira simples, dentro da nossa própria casa.</blockquote>
+              <p>E essa é apenas uma parte da minha história… Que venham muitos cenários, muitas festas e muitos sonhos para realizar!</p>
+              <p class="assinatura">Krislei</p>
             </div>
           </div>
-          <button type="button" class="btn btn--leve" id="ler-mais" aria-expanded="false" aria-controls="historia-resto" hidden>Ler a história completa</button>
+          <button type="button" class="btn btn--contorno" id="ler-mais" aria-expanded="false" aria-controls="historia-resto" hidden>Ler a história completa</button>
         </article>
       </div>
     </section>
 
-    <!-- ============ COMO FUNCIONA + DÚVIDAS ============ -->
+    <!-- ============ COMO FUNCIONA E DÚVIDAS ============ -->
     <section class="secao duvidas" id="duvidas" aria-labelledby="como-titulo">
       <div class="container duvidas__grade">
-        <div class="reveal">
-          <p class="eyebrow">Como funciona</p>
-          <h2 id="como-titulo">Do primeiro oi à <em class="script">festa pronta</em></h2>
-          <ol class="passos-lista">
-            <li><span class="passos-lista__num">1</span><div><h3>Chame no WhatsApp</h3><p>Conte a data e o tipo de festa.</p></div></li>
-            <li><span class="passos-lista__num">2</span><div><h3>Escolha o tema e as peças</h3><p>Com a ajuda da Krislei, do seu jeito.</p></div></li>
-            <li><span class="passos-lista__num">3</span><div><h3>Confirme a data</h3><p>Combine os detalhes e reserve o cenário.</p></div></li>
-            <li><span class="passos-lista__num">4</span><div><h3 data-passo-final>Aproveite a festa</h3><p data-passo-final-texto>Deixe que a Krislei cuida dos detalhes e receba os elogios.</p></div></li>
+        <div>
+          <h2 id="como-titulo">Do primeiro oi à festa pronta</h2>
+          <ol class="etapas">
+            <li><h3>Chame no WhatsApp</h3><p>Conte a data e o tipo de festa.</p></li>
+            <li><h3>Escolha o tema e as peças</h3><p>Com a ajuda da Krislei, do seu jeito.</p></li>
+            <li><h3>Confirme a data</h3><p>Combine os detalhes e reserve o cenário.</p></li>
+            <li><h3 data-passo-final>Aproveite a festa</h3><p data-passo-final-texto>Deixe que a Krislei cuida dos detalhes e receba os elogios.</p></li>
           </ol>
         </div>
-        <div class="faq reveal">
-          <h2 class="faq__titulo">Perguntas <em class="script">frequentes</em></h2>
-          <details data-confirmar><summary>Como reservo a minha data?</summary><p>Chame a Krislei no WhatsApp, conte a data e o tipo de festa e combine os detalhes. Quanto antes você falar, mais fácil é garantir o dia.</p></details>
-          <details data-confirmar><summary>Posso escolher as cores e o tema?</summary><p>Use o portfólio e o estúdio 3D para mostrar o que você imagina. A Krislei te explica no WhatsApp o que dá para combinar.</p></details>
-          <details data-confirmar><summary>Atendem a minha cidade? Tem entrega e montagem?</summary><p>Mande o local da festa pelo WhatsApp: a Krislei confirma a região e explica como funcionam a entrega, a montagem e a retirada.</p></details>
-          <details data-confirmar><summary>Como é feito o orçamento?</summary><p>Pelo WhatsApp. No estúdio 3D você já envia o pedido com tema, peças e data, e a Krislei responde com os detalhes.</p></details>
+        <div class="faq">
+          <h2>Perguntas frequentes</h2>
+          <details><summary>Como reservo a minha data?</summary><p>Chame a Krislei no WhatsApp, conte a data e o tipo de festa e combine os detalhes. Quanto antes você falar, mais fácil é garantir o dia.</p></details>
+          <details><summary>Posso escolher as cores e o tema?</summary><p>Use as fotos e o estúdio 3D para mostrar o que você imagina. A Krislei te explica no WhatsApp o que dá para combinar.</p></details>
+          <details><summary>Atendem a minha cidade? Tem entrega e montagem?</summary><p>Mande o local da festa pelo WhatsApp: a Krislei confirma a região e explica como funcionam a entrega, a montagem e a retirada.</p></details>
+          <details><summary>Como é feito o orçamento?</summary><p>Pelo WhatsApp. No estúdio 3D você já envia o pedido com tema, peças e data, e a Krislei responde com os detalhes.</p></details>
         </div>
       </div>
     </section>
@@ -338,40 +287,88 @@
     <section class="final" id="contato" aria-labelledby="final-titulo">
       <div class="final__baloes" aria-hidden="true" id="final-baloes"></div>
       <div class="container final__conteudo">
-        <h2 id="final-titulo" class="reveal">Vamos criar a festa dos seus <em class="script">sonhos</em>?</h2>
-        <p class="reveal">Chame a Krislei agora e garanta a sua data.</p>
-        <a class="btn btn--wa btn--gigante reveal" data-wa="geral" data-wa-origem="final" href="https://wa.me/5548988690917" target="_blank" rel="noopener">
+        <h2 id="final-titulo">Vamos criar a festa dos seus sonhos?</h2>
+        <p>Chame a Krislei agora e garanta a sua data.</p>
+        <a class="btn btn--wa btn--gigante" data-wa="geral" data-wa-origem="final" href="https://wa.me/5548988690917" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#i-wa"/></svg>
-          <span class="btn__texto">Chamar no WhatsApp<strong data-wa-numero>(48) 98869-0917</strong></span>
+          <span class="btn__texto">Chamar no WhatsApp<small data-wa-numero>(48) 98869-0917</small></span>
         </a>
-        <div class="final__data reveal">
-          <label for="data-rapida">Sua data está livre?</label>
-          <input type="date" id="data-rapida">
-          <a class="btn btn--leve" data-wa="data" data-wa-origem="data-final" href="https://wa.me/5548988690917" target="_blank" rel="noopener">Perguntar</a>
+        <div class="consulta">
+          <label for="data-final">Sua data está livre?</label>
+          <input type="date" id="data-final" data-data-festa>
+          <a class="btn btn--claro" data-wa="data" data-wa-data="data-final" data-wa-origem="data-final" href="https://wa.me/5548988690917" target="_blank" rel="noopener">Perguntar</a>
+          <p class="consulta__aviso" data-aviso-de="data-final" role="status"></p>
         </div>
-        <a class="final__tel reveal" data-tel href="tel:+5548988690917"><svg aria-hidden="true"><use href="#i-fone"/></svg> Prefere ligar? <b data-wa-numero>(48) 98869-0917</b></a>
+        <a class="ligar" data-tel href="tel:+5548988690917"><svg aria-hidden="true"><use href="#i-fone"/></svg>Prefere ligar? <b data-wa-numero>(48) 98869-0917</b></a>
       </div>
     </section>
   </main>
 
   <footer class="rodape">
     <div class="container rodape__grade">
-      <div class="rodape__marca">
-        <p class="rodape__logo"><b>Krislei</b> <small>decorações</small></p>
+      <div>
+        <p class="logo"><b>Krislei</b><small>decorações</small></p>
         <p>Aluguel de decorações para festas, feito com carinho.</p>
       </div>
       <ul class="rodape__contato">
-        <li><a data-wa="geral" data-wa-origem="rodape" href="https://wa.me/5548988690917" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp <b data-wa-numero>(48) 98869-0917</b></a></li>
-        <li data-config="instagram" hidden><a data-insta href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg> <span data-insta-texto></span></a></li>
+        <li><a data-wa="geral" data-wa-origem="rodape" href="https://wa.me/5548988690917" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp <b data-wa-numero>(48) 98869-0917</b></a></li>
+        <li data-config="instagram" hidden><a data-insta href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg><span data-insta-texto></span></a></li>
         <li data-config="cidade" hidden><span data-cidade-texto></span></li>
         <li data-config="horario" hidden><span data-horario-texto></span></li>
       </ul>
-      <a class="rodape__topo" href="#topo" aria-label="Voltar ao topo"><svg aria-hidden="true"><use href="#i-balao"/></svg><span>Topo</span></a>
+      <a class="rodape__topo" href="#topo"><svg aria-hidden="true"><use href="#i-balao"/></svg>Voltar ao topo</a>
     </div>
     <p class="rodape__copy">© <span id="ano">2026</span> Krislei Decorações</p>
   </footer>
 
-  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-titulo" data-lenis-prevent>
+  <!-- ============ CONTATO SEMPRE À MÃO ============ -->
+  <div class="favoritos" id="favoritos-barra" hidden>
+    <svg aria-hidden="true"><use href="#i-coracao"/></svg>
+    <span data-favoritos-total role="status">1 favorito</span>
+    <a class="btn btn--wa btn--pequeno" data-wa="favoritos" data-wa-origem="favoritos" href="https://wa.me/5548988690917" target="_blank" rel="noopener">Enviar lista</a>
+    <button type="button" class="favoritos__limpar" data-favoritos-limpar aria-label="Limpar favoritos"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+  </div>
+
+  <div class="doca">
+    <nav class="doca__menu" aria-label="Atalhos">
+      <a href="#cenarios"><svg aria-hidden="true"><use href="#i-fotos"/></svg>Cenários</a>
+      <a href="#pista" data-secao="pistaLed"><svg aria-hidden="true"><use href="#i-pista"/></svg>Pista LED</a>
+      <a href="#monte"><svg aria-hidden="true"><use href="#i-cubo"/></svg>Montar 3D</a>
+      <a href="#duvidas"><svg aria-hidden="true"><use href="#i-duvida"/></svg>Dúvidas</a>
+    </nav>
+    <a class="zap" id="zap" data-wa="geral" data-wa-origem="botao-lateral" href="https://wa.me/5548988690917" target="_blank" rel="noopener">
+      <span class="zap__rotulo" aria-hidden="true">Fale com a Krislei</span>
+      <span class="zap__bola"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
+    </a>
+  </div>
+
+  <dialog class="contato" id="contato-rapido" aria-labelledby="contato-titulo">
+    <div class="contato__corpo">
+      <header class="contato__cab">
+        <span class="contato__avatar" aria-hidden="true">K</span>
+        <p><b id="contato-titulo">Como a Krislei pode ajudar?</b><span data-wa-numero>(48) 98869-0917</span></p>
+        <button type="button" class="redondo redondo--escuro" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+      </header>
+      <a class="btn btn--wa btn--grande" data-wa="geral" data-wa-origem="painel" href="https://wa.me/5548988690917" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Abrir a conversa</a>
+      <a class="btn btn--contorno" data-wa="favoritos" data-wa-origem="painel-favoritos" data-so-com-favoritos href="https://wa.me/5548988690917" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-coracao"/></svg>Mandar meus favoritos</a>
+      <p class="contato__rotulo">Que festa você está planejando?</p>
+      <div class="contato__opcoes">
+        <a data-wa="ocasiao" data-ocasiao="Aniversário" data-wa-origem="painel" href="https://wa.me/5548988690917" target="_blank" rel="noopener">Aniversário</a>
+        <a data-wa="ocasiao" data-ocasiao="Chá de bebê" data-wa-origem="painel" href="https://wa.me/5548988690917" target="_blank" rel="noopener">Chá de bebê</a>
+        <a data-wa="ocasiao" data-ocasiao="15 anos" data-wa-origem="painel" href="https://wa.me/5548988690917" target="_blank" rel="noopener">15 anos</a>
+        <a data-wa="ocasiao" data-ocasiao="outra comemoração" data-wa-origem="painel" href="https://wa.me/5548988690917" target="_blank" rel="noopener">Outra</a>
+      </div>
+      <div class="consulta consulta--painel">
+        <label for="data-painel">Sua data está livre?</label>
+        <input type="date" id="data-painel" data-data-festa>
+        <a class="btn btn--primario" data-wa="data" data-wa-data="data-painel" data-wa-origem="painel-data" href="https://wa.me/5548988690917" target="_blank" rel="noopener">Perguntar</a>
+        <p class="consulta__aviso" data-aviso-de="data-painel" role="status"></p>
+      </div>
+      <a class="ligar" data-tel href="tel:+5548988690917"><svg aria-hidden="true"><use href="#i-fone"/></svg>Prefiro ligar</a>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-titulo">
     <div class="lightbox__corpo">
       <button type="button" class="lightbox__fechar" data-lb="fechar" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
       <div class="lightbox__palco">
@@ -380,20 +377,18 @@
         <button type="button" class="lightbox__nav lightbox__nav--prox" data-lb="prox" aria-label="Próximo cenário"><svg aria-hidden="true"><use href="#i-dir"/></svg></button>
       </div>
       <div class="lightbox__info">
-        <p class="eyebrow" id="lb-contador"></p>
+        <p class="lightbox__contador" id="lb-contador"></p>
         <h3 id="lb-titulo"></h3>
         <p id="lb-legenda"></p>
         <div class="lightbox__acoes">
-          <a class="btn btn--wa" id="lb-wa" data-wa="portfolio" data-wa-origem="portfolio" href="https://wa.me/5548988690917" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="btn__texto">Quero um assim<small data-wa-numero>(48) 98869-0917</small></span></a>
-          <button type="button" class="btn btn--leve" data-lb="tema">Ver a página neste clima</button>
+          <a class="btn btn--wa" data-wa="portfolio" data-wa-origem="portfolio" href="https://wa.me/5548988690917" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="btn__texto">Quero um assim<small data-wa-numero>(48) 98869-0917</small></span></a>
+          <button type="button" class="redondo redondo--fav" data-lb="favorito" aria-pressed="false" aria-label="Guardar nos favoritos"><svg aria-hidden="true"><use href="#i-coracao"/></svg></button>
         </div>
       </div>
     </div>
   </dialog>
 
   <canvas id="confete" class="confete" aria-hidden="true"></canvas>
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
-  <noscript><p style="padding:1rem;text-align:center">Ative o JavaScript para ver o portfólio e as animações. Para falar com a Krislei, use o botão do WhatsApp.</p></noscript>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@ function temWebgl() {
 }
 
 /** Alternativa sem 3D: mostra a foto de capa do tema escolhido. */
-export function iniciarEstudioEstatico({ canvas, imagem }) {
+export function iniciarEstudioEstatico({ canvas, imagem, inicial }) {
   canvas.hidden = true;
   imagem.hidden = false;
   document.getElementById('palco-controles')?.setAttribute('hidden', '');
@@ -30,8 +30,8 @@ export function iniciarEstudioEstatico({ canvas, imagem }) {
     imagem.src = fotoUrl(tema.capa, 960);
     imagem.alt = `Exemplo de cenário no tema ${tema.nome}`;
   };
-  document.addEventListener('tema:mudou', ({ detail }) => mostrar(detail.tema.id));
-  mostrar(document.documentElement.dataset.tema || 'padrao');
+  document.addEventListener('cenario:mudou', ({ detail }) => mostrar(detail.temaId));
+  mostrar(inicial?.temaId ?? 'padrao');
 }
 
 /** Estado do giro: arrastar (com inércia), passos por botão/teclado e balanço automático. */

@@ -44,6 +44,22 @@ export function dataPassada(iso, agora = new Date()) {
   return Boolean(formatarDataBR(iso)) && iso < hojeISO(agora);
 }
 
+/** A data só entra em mensagens se estiver completa, existir e não for passada. */
+export function dataUtil(iso, agora = new Date()) {
+  if (!formatarDataBR(iso) || Number(String(iso).slice(0, 4)) < 2000) return '';
+  return dataPassada(iso, agora) ? '' : iso;
+}
+
+export function mensagemFavoritos(titulos = []) {
+  if (!titulos.length) return mensagemGeral();
+  const lista = titulos.map((titulo) => `• ${titulo}`).join('\n');
+  return `Olá, Krislei! Separei os cenários de que mais gostei no seu site:\n${lista}\nPode me passar um orçamento?`;
+}
+
+export function mensagemPista() {
+  return 'Olá, Krislei! Vi a *pista de LED* no seu site e quero um orçamento.';
+}
+
 export function mensagemGeral() {
   return 'Olá, Krislei! Vi o seu site e quero saber mais sobre o aluguel de decorações. 🎈';
 }

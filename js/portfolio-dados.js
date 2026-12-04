@@ -25,9 +25,8 @@ export const PORTFOLIO = Object.freeze([
   { id: 'video-15', tipo: 'video', video: 'assets/videos/video-02.mp4', foto: '10', titulo: 'Neon “15” em vídeo', legenda: 'O neon brilhando sobre o tapete preto.', tema: 'quinze', tags: ['15anos', 'video'], pos: '50% 55%' },
 ]);
 
-/** Quantos itens aparecem antes do "Ver todos" (grade de 4 colunas no desktop / 2 no celular). */
-export const VISIVEIS_DESKTOP = 7;
-export const VISIVEIS_CELULAR = 6;
+/** Quantos itens aparecem antes do "Ver todos" (o mesmo número está em css/portfolio.css). */
+export const VISIVEIS = 6;
 
 /** Devolve os itens do filtro, sem os de seções desligadas em config.js. */
 export function filtrar(itens, filtro = 'todos', secoes = {}) {

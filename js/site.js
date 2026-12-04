@@ -1,8 +1,6 @@
 // Liga a configuração (config.js) à página: número do WhatsApp, links, SEO e seções opcionais.
 import { CONFIG } from './config.js';
 import * as wa from './whatsapp.js';
-import { temaAtual } from './temas.js';
-import { temaPorId } from './dados.js';
 
 const provedores = new Map();
 
@@ -15,14 +13,12 @@ function mensagemPara(link) {
   const tipo = link.dataset.wa;
   if (provedores.has(tipo)) return provedores.get(tipo)(link);
   switch (tipo) {
-    case 'tema': {
-      const id = link.dataset.waTema;
-      return wa.mensagemTema({ tema: (id ? temaPorId(id) : temaAtual()).nome });
-    }
     case 'ocasiao':
       return wa.mensagemOcasiao(link.dataset.ocasiao);
     case 'data':
-      return wa.mensagemData({ data: document.getElementById('data-rapida')?.value });
+      return wa.mensagemData({ data: wa.dataUtil(document.getElementById(link.dataset.waData)?.value) });
+    case 'pista':
+      return wa.mensagemPista();
     default:
       return wa.mensagemGeral();
   }
@@ -41,11 +37,12 @@ function aplicarNumero() {
   document.querySelectorAll('a[data-tel]').forEach((el) => {
     el.href = wa.montarTel(CONFIG.whatsapp);
   });
+  // leitor de tela: todo botão diz que é WhatsApp e qual é o número
+  const numero = CONFIG.whatsappExibicao;
   document.querySelectorAll('a[data-wa]').forEach((el) => {
     const texto = el.textContent.replace(/\s+/g, ' ').trim();
-    // o número só é acrescentado ao rótulo quando o botão ainda não o mostra
-    const numero = texto.includes(CONFIG.whatsappExibicao) ? '' : ` — WhatsApp ${CONFIG.whatsappExibicao}`;
-    el.setAttribute('aria-label', `${texto}${numero}`);
+    if (texto === numero) el.setAttribute('aria-label', `WhatsApp ${numero}`);
+    else if (!el.querySelector('[data-wa-numero]')) el.setAttribute('aria-label', `${texto}, WhatsApp ${numero}`);
   });
 }
 
@@ -68,7 +65,7 @@ function aplicarContatos() {
   mostrar('instagram', CONFIG.instagram, '[data-insta-texto]', (t) => `@${t.replace(/^@/, '')}`);
   const insta = document.querySelector('[data-insta]');
   if (insta && CONFIG.instagram) insta.href = `https://instagram.com/${CONFIG.instagram.replace(/^@/, '')}`;
-  mostrar('cidade', [CONFIG.cidade, CONFIG.regiaoAtendida].filter(Boolean).join(' · '), '[data-cidade-texto]');
+  mostrar('cidade', [CONFIG.cidade, CONFIG.regiaoAtendida].filter(Boolean).join(', '), '[data-cidade-texto]');
   mostrar('horario', CONFIG.horarioAtendimento, '[data-horario-texto]');
 }
 
@@ -106,13 +103,34 @@ function atualizarJsonLd() {
   no.textContent = JSON.stringify(dados);
 }
 
-function animarFab() {
-  const fab = document.querySelector('.wa-fab');
-  if (!fab || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  setInterval(() => {
-    fab.classList.add('aberto');
-    setTimeout(() => fab.classList.remove('aberto'), 4000);
-  }, 15000);
+/**
+ * Campos "Sua data está livre?". O valor nunca é apagado enquanto a pessoa digita:
+ * uma data incompleta ou passada só fica de fora da mensagem.
+ */
+function ligarCamposDeData() {
+  document.querySelectorAll('input[data-data-festa]').forEach((campo) => {
+    campo.min = wa.hojeISO();
+    campo.addEventListener('input', () => {
+      const { value } = campo;
+      const anoCompleto = Number(value.slice(0, 4)) >= 2000;
+      const aviso = document.querySelector(`[data-aviso-de="${campo.id}"]`);
+      if (aviso) aviso.textContent = anoCompleto && wa.dataPassada(value) ? 'Essa data já passou. Escolha uma a partir de hoje.' : '';
+      atualizarLinks();
+    });
+  });
+}
+
+/** Garante a mensagem mais recente na hora do clique e avisa quem quiser medir a origem. */
+function acompanharCliques() {
+  document.addEventListener('click', (evento) => {
+    const link = evento.target.closest?.('a[data-wa]');
+    if (!link) return;
+    link.href = wa.montarUrl(CONFIG.whatsapp, mensagemPara(link));
+    if (evento.defaultPrevented) return; // o botão lateral só abriu o painel
+    const detalhe = { origem: link.dataset.waOrigem ?? 'desconhecida', tipo: link.dataset.wa };
+    document.dispatchEvent(new CustomEvent('wa:click', { detail: detalhe }));
+    if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'wa_click', ...detalhe });
+  });
 }
 
 export function iniciarSite() {
@@ -125,25 +143,6 @@ export function iniciarSite() {
   const ano = document.getElementById('ano');
   if (ano) ano.textContent = String(new Date().getFullYear());
   atualizarLinks();
-
-  document.addEventListener('tema:mudou', atualizarLinks);
-  const dataRapida = document.getElementById('data-rapida');
-  if (dataRapida) {
-    dataRapida.min = wa.hojeISO();
-    dataRapida.addEventListener('input', () => {
-      // data digitada no passado não entra na mensagem
-      if (wa.dataPassada(dataRapida.value)) dataRapida.value = '';
-      atualizarLinks();
-    });
-  }
-  // Garante a mensagem mais recente na hora do clique e avisa quem quiser medir a origem.
-  document.addEventListener('click', (evento) => {
-    const link = evento.target.closest?.('a[data-wa]');
-    if (!link) return;
-    link.href = wa.montarUrl(CONFIG.whatsapp, mensagemPara(link));
-    const detalhe = { origem: link.dataset.waOrigem ?? 'desconhecida', tipo: link.dataset.wa };
-    document.dispatchEvent(new CustomEvent('wa:click', { detail: detalhe }));
-    if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'wa_click', ...detalhe });
-  });
-  animarFab();
+  ligarCamposDeData();
+  acompanharCliques();
 }
