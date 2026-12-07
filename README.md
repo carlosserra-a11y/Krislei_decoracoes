@@ -11,8 +11,8 @@ Site 100% estático (HTML + CSS + JavaScript, **sem build**), pensado primeiro p
 1. **O palco (topo):** carrossel 3D das fotos reais em formato de arco. Arraste para girar; a cor do palco muda com a festa da frente.
 2. **Cenários:** galeria com filtros, visualizador de fotos e vídeos (setas, teclado e deslizar) e botão "Quero um assim".
 3. **Favoritos:** o coração guarda os cenários neste aparelho e manda a lista pronta pelo WhatsApp.
-5. **Estúdio 3D:** assistente de 4 passos que liga e desliga peças do cenário ao vivo; o pedido sai pronto pelo WhatsApp (sem preços).
-6. **História** da Krislei (recolhível), **como funciona + dúvidas** e **chamada final** com a pergunta da data.
+4. **Estúdio 3D:** assistente de 4 passos que liga e desliga peças do cenário ao vivo; o pedido sai pronto pelo WhatsApp (sem preços).
+5. **História** da Krislei (recolhível), **como funciona + dúvidas** e **chamada final** com a pergunta da data.
 
 **Contato sempre à mão:** o botão verde é um link direto: abre o WhatsApp com uma **mensagem pronta que muda conforme a seção** em que a pessoa está (textos em `js/whatsapp.js`, `POR_SECAO`). No celular, uma barra de navegação acompanha o botão.
 
