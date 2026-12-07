@@ -10,6 +10,8 @@ import { iniciarGiro } from './giro.js';
 import { iniciarContato } from './contato.js';
 import { iniciarAssistente } from './assistente.js';
 import { iniciarParallax } from './parallax.js';
+import { iniciarCinema } from './cinema.js';
+import { iniciarInteracoes } from './interacoes.js';
 
 const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ultimoCenario = null;
@@ -88,6 +90,8 @@ ligar('conteúdo', () => {
   montarBaloesFinais();
 });
 ligar('galeria', iniciarPortfolio);
+ligar('cinema', () => iniciarCinema({ reduzir }));
+ligar('interações', () => iniciarInteracoes({ reduzir }));
 ligar('carrossel', () => iniciarGiro({ reduzir }));
 ligar('assistente', iniciarAssistente);
 ligar('história', iniciarHistoria);

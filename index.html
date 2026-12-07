@@ -24,12 +24,18 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400;600;800&family=Pinyon+Script&display=swap">
   <link rel="preload" as="image" href="assets/otimizado/04-480.webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/base.css?v=5">
-  <link rel="stylesheet" href="css/contato.css?v=5">
-  <link rel="stylesheet" href="css/hero.css?v=5">
-  <link rel="stylesheet" href="css/portfolio.css?v=5">
-  <link rel="stylesheet" href="css/secoes.css?v=5">
-  <link rel="stylesheet" href="css/estudio.css?v=5">
+  <link rel="stylesheet" href="css/base.css?v=6">
+  <link rel="stylesheet" href="css/contato.css?v=6">
+  <link rel="stylesheet" href="css/hero.css?v=6">
+  <link rel="stylesheet" href="css/portfolio.css?v=6">
+  <link rel="stylesheet" href="css/secoes.css?v=6">
+  <link rel="stylesheet" href="css/estudio.css?v=6">
+  <link rel="stylesheet" href="css/cinema.css?v=1">
+
+  <script>
+    /* abertura de filme: 1 vez por sessão, só no topo e nunca com movimento reduzido */
+    try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('kd-abertura')&&!location.hash&&scrollY<40){document.documentElement.classList.add('abertura-on');sessionStorage.setItem('kd-abertura','1')}}catch(e){}
+  </script>
 
   <script type="importmap">
   {
@@ -86,7 +92,10 @@
   <main id="conteudo">
     <!-- ============ PALCO GIRATÓRIO ============ -->
     <section class="hero" id="topo" aria-labelledby="hero-titulo">
+      <div class="hero__tela" aria-hidden="true"><video class="hero__video" muted loop playsinline preload="none" tabindex="-1" poster="assets/otimizado/04-480.webp"></video></div>
+      <div class="hero__grao" aria-hidden="true"></div>
       <div class="guirlanda" id="guirlanda" aria-hidden="true" data-px="-0.16"></div>
+      <div class="abertura" aria-hidden="true"><i class="abertura__cortina abertura__cortina--e"></i><i class="abertura__cortina abertura__cortina--d"></i><i class="abertura__barra abertura__barra--c"></i><i class="abertura__barra abertura__barra--b"></i></div>
       <div class="hero__grade container">
         <div class="hero__texto">
           <h1 id="hero-titulo">Sua festa merece um cenário de sonho</h1>
@@ -122,6 +131,7 @@
           </div>
         </div>
       </div>
+      <a class="hero__rolar" href="#cenarios" aria-label="Ver os cenários"><i aria-hidden="true"></i>Role</a>
     </section>
 
     <div class="faixa" aria-hidden="true"><div class="faixa__trilho" id="faixa-trilho"></div></div>

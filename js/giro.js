@@ -85,10 +85,10 @@ function girarAte(destino, duracao = 650) {
 }
 
 /** Os painéis saem do centro como um leque. Animação própria: tocar no carrossel não a interrompe. */
-function abrirLeque(duracao = 1100) {
+function abrirLeque(duracao = 1100, atraso = 0) {
   const inicio = performance.now();
   const quadro = (agora) => {
-    leque = suave(Math.min(1, Math.max(0, agora - inicio) / duracao));
+    leque = suave(Math.min(1, Math.max(0, agora - inicio - atraso) / duracao));
     desenhar();
     if (leque < 1) requestAnimationFrame(quadro);
   };
@@ -235,7 +235,8 @@ export function iniciarGiro({ reduzir = false } = {}) {
 
   raio = raioIdeal();
   if (reduzir) desenhar();
-  else abrirLeque();
+  // com a abertura de filme, os painéis só saem do centro quando as cortinas abrem
+  else abrirLeque(1100, document.documentElement.classList.contains('abertura-on') ? 1000 : 0);
   window.addEventListener('resize', () => {
     const novo = raioIdeal();
     // a barra do navegador do celular subindo ou descendo não muda o tamanho do anel

@@ -9,6 +9,8 @@ Site 100% estático (HTML + CSS + JavaScript, **sem build**), pensado primeiro p
 ## O que a página tem
 
 1. **O palco (topo):** carrossel 3D das fotos reais em formato de arco. Arraste para girar; a cor do palco muda com a festa da frente.
+   **Abertura de filme:** cortinas, barras de cinema e luz de palco (uma vez por sessão; qualquer toque pula; nunca com "reduzir movimento"). No computador, com mouse e boa conexão, o vídeo real do neon "15" roda ao fundo (`assets/videos/video-02.mp4`); no celular o vídeo nem é baixado.
+   **Interações:** títulos e blocos se revelam ao rolar, cartões da galeria inclinam com o mouse, botões grandes são atraídos pelo mouse e os balões do topo e da chamada final estouram com confete.
 2. **Cenários:** galeria com filtros, visualizador de fotos e vídeos (setas, teclado e deslizar) e botão "Quero um assim".
 3. **Favoritos:** o coração guarda os cenários neste aparelho e manda a lista pronta pelo WhatsApp.
 4. **Estúdio 3D:** assistente de 4 passos que liga e desliga peças do cenário ao vivo; o pedido sai pronto pelo WhatsApp (sem preços).
@@ -27,7 +29,7 @@ Site 100% estático (HTML + CSS + JavaScript, **sem build**), pensado primeiro p
 | `js/config.js` | **O único arquivo para editar na hora de publicar** (WhatsApp, cidade, Instagram, peças, ocasiões) |
 | `js/dados.js`, `js/portfolio-dados.js` | Temas (cores), fotos e itens do portfólio |
 | `js/whatsapp.js` | Mensagens e links do WhatsApp (funções puras, testadas) |
-| `js/giro.js`, `favoritos.js`, `contato.js`, `parallax.js` | Carrossel, favoritos, botão do WhatsApp com mensagem pronta e efeitos de rolagem (as contas ficam em arquivos `*-calculos.js` e `*-dados.js`, testados) |
+| `js/cinema.js`, `interacoes.js`, `giro.js`, `favoritos.js`, `contato.js`, `parallax.js` | Carrossel, favoritos, botão do WhatsApp com mensagem pronta e efeitos de rolagem (as contas ficam em arquivos `*-calculos.js` e `*-dados.js`, testados) |
 | `js/estudio3d.js`, `estudio-modelos.js`, `estudio-texturas.js` | Palco 3D: câmera e giro, peças e texturas desenhadas por código |
 | `assets/fotos`, `assets/videos` | Mídias originais da cliente |
 | `assets/otimizado` | Fotos em WebP (480 px, 960 px e tamanho original) |
