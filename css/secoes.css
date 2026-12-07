@@ -1,15 +1,8 @@
-/* Pista de LED, história, como funciona, chamada final e rodapé. */
-.pista { background: #14061F; color: #fff; padding-block: var(--espaco-secao); }
-.pista .cab p { color: rgba(255, 255, 255, 0.82); }
-.pista__tela { display: block; width: 100%; height: clamp(280px, 70vw, 480px); touch-action: pan-y; cursor: crosshair; }
-.pista__acoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.4rem; }
-.pista__foto { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 56px; padding: 0.3rem 1.1rem 0.3rem 0.35rem; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.45); background: transparent; color: #fff; font-weight: 800; }
-.pista__foto img { width: 46px; height: 46px; object-fit: cover; object-position: 50% 75%; border-radius: 50%; }
-
+/* História, como funciona, chamada final e rodapé. */
 .historia { background: #FFD3E3; padding-block: var(--espaco-secao); }
 .historia__grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 .historia__lado { order: 2; }
-.historia__arco { width: min(70vw, 340px); margin-inline: auto; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 24px 24px; border: 8px solid #fff; background: #fff; }
+.historia__arco { width: min(66vw, 340px); margin-inline: auto; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 24px 24px; border: 8px solid #fff; background: #fff; box-shadow: 12px 12px 0 var(--chiclete); }
 .historia__arco img { width: 100%; height: 100%; object-fit: cover; scale: 1.12; translate: 0 var(--py, 0px); }
 .linha-tempo { position: relative; display: grid; gap: 0.9rem; margin-top: 1.8rem; padding-left: 1.6rem; }
 .linha-tempo::before { content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 3px; background: var(--framboesa); }
@@ -63,4 +56,27 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .final__baloes { display: none; }
+}
+
+/* Festão: a borda de cada seção sobe em ondinhas, como o arco de balões que a Krislei monta */
+.portfolio, .monte, .historia, .duvidas, .rodape { position: relative; }
+.portfolio { --festao: var(--algodao); }
+.monte { --festao: #DDF6EE; }
+.historia { --festao: #FFD3E3; }
+.duvidas { --festao: var(--algodao); }
+.rodape { --festao: var(--jabuticaba); }
+.portfolio::before, .monte::before, .historia::before, .duvidas::before, .rodape::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -13px; height: 14px; pointer-events: none;
+  background: radial-gradient(circle at 14px 100%, var(--festao) 13.5px, transparent 14.5px) 0 0 / 28px 14px repeat-x;
+}
+.final::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14px; pointer-events: none;
+  background: radial-gradient(circle at 14px 0, var(--algodao) 13.5px, transparent 14.5px) 0 0 / 28px 14px repeat-x; }
+.rodape .local { display: flex; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 1rem; }
+.rodape .local svg { width: 22px; height: 22px; fill: none; }
+
+@media (min-width: 900px) {
+  .final__conteudo h2 { max-width: 20ch; font-size: clamp(2.4rem, 1.2rem + 2.6vw, 3.5rem); }
+  .final__conteudo > p { max-width: 36rem; font-size: 1.28rem; }
+  .historia__arco { width: 340px; }
+  .etapas li { padding: 1.2rem 1.3rem; }
 }

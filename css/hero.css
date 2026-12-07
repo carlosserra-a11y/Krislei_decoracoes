@@ -85,3 +85,15 @@
 @media (prefers-reduced-motion: reduce) {
   .faixa__trilho, .guirlanda i { animation: none; }
 }
+
+/* Onde a Krislei atende + luz de palco bem suave atrás do carrossel */
+.local { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0.8rem 0 0; padding: 0.35rem 0.9rem 0.35rem 0.65rem; border-radius: 999px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3); font-size: 0.92rem; line-height: 1.25; }
+.local[hidden] { display: none; }
+.local svg { width: 18px; height: 18px; flex: none; color: var(--margarida); }
+.local b { font-weight: 800; }
+.hero::before { content: ''; position: absolute; inset: -25% -15% 35%; pointer-events: none; transform-origin: 50% 0;
+  background: conic-gradient(from 180deg at 50% 0, transparent 0 38%, rgba(255, 255, 255, 0.11) 44% 46%, transparent 52% 57%, rgba(255, 255, 255, 0.09) 62% 64%, transparent 71%);
+  -webkit-mask-image: linear-gradient(#000, transparent 78%); mask-image: linear-gradient(#000, transparent 78%);
+  animation: varrer 16s ease-in-out infinite alternate; }
+@keyframes varrer { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }

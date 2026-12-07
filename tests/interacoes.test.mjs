@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { passoDoGiro, raioDoAnel, indiceDaFrente, rotacaoPara, encaixar, afastamento } from '../js/giro-calculos.js';
 import { alternarFavorito, limparFavoritos } from '../js/favoritos-dados.js';
-import { projetar, desprojetar, brilho } from '../js/pista-calculos.js';
 import { dataUtil, mensagemFavoritos } from '../js/whatsapp.js';
 
 const HOJE = new Date(2026, 11, 3); // 03/12/2026
@@ -70,20 +69,4 @@ test('dataUtil só aceita data completa, existente e a partir de hoje', () => {
   assert.equal(dataUtil('0202-12-05', HOJE), ''); // ano ainda sendo digitado
   assert.equal(dataUtil('2027-02-30', HOJE), '');
   assert.equal(dataUtil('', HOJE), '');
-});
-
-test('pista: projetar e desprojetar são inversos', () => {
-  const area = { largura: 800, altura: 400 };
-  [[0.5, 0.5], [0.1, 0.9], [0.8, 0.2]].forEach(([u, v]) => {
-    const p = projetar(u, v, area);
-    const volta = desprojetar(p.x, p.y, area);
-    assert.ok(Math.abs(volta.u - u) < 1e-6 && Math.abs(volta.v - v) < 1e-6);
-  });
-  assert.ok(projetar(0.5, 1, area).escala > projetar(0.5, 0, area).escala);
-});
-
-test('pista: o brilho cai com a distância e zera fora do raio', () => {
-  assert.equal(brilho(0, 0.2), 1);
-  assert.ok(brilho(0.1, 0.2) < 1 && brilho(0.1, 0.2) > 0);
-  assert.equal(brilho(0.3, 0.2), 0);
 });

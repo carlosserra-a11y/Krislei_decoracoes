@@ -9,7 +9,6 @@ import { iniciarPortfolio } from './portfolio.js';
 import { iniciarGiro } from './giro.js';
 import { iniciarContato } from './contato.js';
 import { iniciarAssistente } from './assistente.js';
-import { iniciarPista } from './pista.js';
 import { iniciarParallax } from './parallax.js';
 
 const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,5 +91,4 @@ ligar('galeria', iniciarPortfolio);
 ligar('carrossel', () => iniciarGiro({ reduzir }));
 ligar('assistente', iniciarAssistente);
 ligar('história', iniciarHistoria);
-ligar('pista de LED', () => iniciarPista({ reduzir }));
 ligar('estúdio 3D', iniciarPalco);

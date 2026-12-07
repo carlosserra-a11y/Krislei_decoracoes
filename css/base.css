@@ -54,7 +54,7 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--framboesa); outline-offset: 3px; }
-.hero :focus-visible, .final :focus-visible, .pista :focus-visible, .rodape :focus-visible { outline-color: #fff; }
+.hero :focus-visible, .final :focus-visible, .rodape :focus-visible { outline-color: #fff; }
 
 .container { width: min(100% - 2 * var(--gutter), var(--largura)); margin-inline: auto; }
 .secao { padding-block: var(--espaco-secao); }

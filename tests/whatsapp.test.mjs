@@ -60,7 +60,7 @@ test('dataPassada compara com hoje', () => {
 });
 
 test('mensagens contextuais trazem os dados esperados', () => {
-  assert.match(mensagemGeral(), /aluguel de decorações/);
+  assert.match(mensagemGeral(), /orçamento do aluguel de decorações/);
   assert.match(mensagemTema({ tema: 'Jardim Encantado', ocasiao: 'Chá de bebê' }), /\*Jardim Encantado\*.*Chá de bebê/);
   assert.match(mensagemTema(), /um dos temas/);
   const data = mensagemData({ data: '2026-12-05', ocasiao: '15 anos', convidados: 80 });
@@ -99,4 +99,16 @@ test('validarPedido exige ocasião e rejeita data passada/inexistente', () => {
   assert.equal(validarPedido({ ocasiao: 'x', data: '2026-02-31' }, HOJE).ok, false);
   assert.equal(validarPedido({ ocasiao: 'x', convidados: 0 }, HOJE).ok, false);
   assert.equal(validarPedido({ ocasiao: 'x', convidados: 50 }, HOJE).ok, true);
+});
+
+test('a mensagem pronta do botão acompanha a seção e nunca inventa preço ou prazo', () => {
+  ['topo', 'cenarios', 'monte', 'historia', 'duvidas', 'contato'].forEach((secao) => {
+    const texto = mensagemGeral(secao);
+    assert.match(texto, /^Olá, Krislei! Vim pelo seu site/);
+    assert.doesNotMatch(texto, /R\$|\d+ ?(dias|horas)|grátis|desconto/i);
+  });
+  assert.match(mensagemGeral('contato'), /atende a minha região/);
+  assert.notEqual(mensagemGeral('cenarios'), mensagemGeral('topo'));
+  assert.equal(mensagemGeral('secao-que-nao-existe'), mensagemGeral('topo'));
+  assert.equal(mensagemGeral(undefined), mensagemGeral('topo'));
 });

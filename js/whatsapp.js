@@ -56,12 +56,20 @@ export function mensagemFavoritos(titulos = []) {
   return `Olá, Krislei! Separei os cenários de que mais gostei no seu site:\n${lista}\nPode me passar um orçamento?`;
 }
 
-export function mensagemPista() {
-  return 'Olá, Krislei! Vi a *pista de LED* no seu site e quero um orçamento.';
-}
+const ABERTURA = 'Olá, Krislei! Vim pelo seu site';
 
-export function mensagemGeral() {
-  return 'Olá, Krislei! Vi o seu site e quero saber mais sobre o aluguel de decorações. 🎈';
+/** Textos prontos do botão do WhatsApp, conforme a seção em que a pessoa está (sem inventar preço ou prazo). */
+const POR_SECAO = Object.freeze({
+  topo: `${ABERTURA} e quero o orçamento do aluguel de decorações para a minha festa. 🎈`,
+  cenarios: `${ABERTURA} e gostei dos seus cenários. Quero algo parecido para a minha festa. 🎈`,
+  monte: `${ABERTURA} e montei o cenário da minha festa no estúdio. Pode me ajudar a deixar igual? 🎈`,
+  historia: `${ABERTURA} e adorei a sua história. Quero conversar sobre a decoração da minha festa. 🎈`,
+  duvidas: `${ABERTURA} e tenho uma dúvida sobre o aluguel de decorações. Pode me ajudar? 🎈`,
+  contato: `${ABERTURA} e quero saber se você atende a minha região e tem a minha data livre. 🎈`,
+});
+
+export function mensagemGeral(secao) {
+  return POR_SECAO[secao] ?? POR_SECAO.topo;
 }
 
 export function mensagemTema({ tema, ocasiao } = {}) {

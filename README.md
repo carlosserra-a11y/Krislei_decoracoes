@@ -11,11 +11,10 @@ Site 100% estático (HTML + CSS + JavaScript, **sem build**), pensado primeiro p
 1. **O palco (topo):** carrossel 3D das fotos reais em formato de arco. Arraste para girar; a cor do palco muda com a festa da frente.
 2. **Cenários:** galeria com filtros, visualizador de fotos e vídeos (setas, teclado e deslizar) e botão "Quero um assim".
 3. **Favoritos:** o coração guarda os cenários neste aparelho e manda a lista pronta pelo WhatsApp.
-4. **Pista de LED:** um piso que acende onde o dedo passa.
 5. **Estúdio 3D:** assistente de 4 passos que liga e desliga peças do cenário ao vivo; o pedido sai pronto pelo WhatsApp (sem preços).
 6. **História** da Krislei (recolhível), **como funciona + dúvidas** e **chamada final** com a pergunta da data.
 
-**Contato sempre à mão:** o botão verde abre um painel rápido (conversa, tipo de festa, data ou ligação) e, no celular, uma barra de navegação acompanha o botão. Sem JavaScript, os botões continuam sendo links diretos para o WhatsApp.
+**Contato sempre à mão:** o botão verde é um link direto: abre o WhatsApp com uma **mensagem pronta que muda conforme a seção** em que a pessoa está (textos em `js/whatsapp.js`, `POR_SECAO`). No celular, uma barra de navegação acompanha o botão.
 
 **Leveza:** o 3D (Three.js) só é baixado quando a pessoa chega perto do estúdio. Com "reduzir movimento" ou sem WebGL, entram versões paradas.
 
@@ -28,7 +27,7 @@ Site 100% estático (HTML + CSS + JavaScript, **sem build**), pensado primeiro p
 | `js/config.js` | **O único arquivo para editar na hora de publicar** (WhatsApp, cidade, Instagram, peças, ocasiões) |
 | `js/dados.js`, `js/portfolio-dados.js` | Temas (cores), fotos e itens do portfólio |
 | `js/whatsapp.js` | Mensagens e links do WhatsApp (funções puras, testadas) |
-| `js/giro.js`, `pista.js`, `favoritos.js`, `contato.js`, `parallax.js` | Carrossel, pista de LED, favoritos, painel de contato e efeitos de rolagem (as contas ficam em arquivos `*-calculos.js` e `*-dados.js`, testados) |
+| `js/giro.js`, `favoritos.js`, `contato.js`, `parallax.js` | Carrossel, favoritos, botão do WhatsApp com mensagem pronta e efeitos de rolagem (as contas ficam em arquivos `*-calculos.js` e `*-dados.js`, testados) |
 | `js/estudio3d.js`, `estudio-modelos.js`, `estudio-texturas.js` | Palco 3D: câmera e giro, peças e texturas desenhadas por código |
 | `assets/fotos`, `assets/videos` | Mídias originais da cliente |
 | `assets/otimizado` | Fotos em WebP (480 px, 960 px e tamanho original) |
@@ -71,8 +70,11 @@ Nada disso foi inventado: tudo fica em `js/config.js` e a página não mostra o 
 
 - [x] **WhatsApp:** **(48) 98869-0917**. Para trocar: `whatsapp` e `whatsappExibicao` em `js/config.js` e o mesmo número no `index.html` (busque por `5548988690917` e `98869-0917`).
 - [ ] Nome comercial exato e grafia de "Krislei"
-- [ ] Cidade e região atendida, Instagram e horário de atendimento
-- [ ] A **pista de LED**, a **entrega**, a **montagem** e a **retirada** fazem parte do serviço? (`secoes.pistaLed` e `servicos.*`)
+- [x] Região atendida: Grande Florianópolis (SC), confirmada em 07/12/2026
+- [ ] Instagram e horário de atendimento
+- [ ] Logotipo oficial (hoje o site usa um logotipo provisório em `assets/logo/`)
+- [x] A Krislei **não oferece pista de LED** (`secoes.pistaLed: false`)
+- [ ] A **entrega**, a **montagem** e a **retirada** fazem parte do serviço? (`servicos.*`)
 - [ ] Quais ocasiões ela atende e quais peças ela realmente aluga (`ocasioes` e `pecas`)
 - [ ] Respostas das perguntas frequentes
 - [ ] Logotipo oficial (a página usa um logotipo tipográfico provisório)

@@ -17,10 +17,8 @@ function mensagemPara(link) {
       return wa.mensagemOcasiao(link.dataset.ocasiao);
     case 'data':
       return wa.mensagemData({ data: wa.dataUtil(document.getElementById(link.dataset.waData)?.value) });
-    case 'pista':
-      return wa.mensagemPista();
     default:
-      return wa.mensagemGeral();
+      return wa.mensagemGeral(document.body.dataset.secao);
   }
 }
 
@@ -56,24 +54,18 @@ function avisoDeDesenvolvimento() {
 
 function aplicarContatos() {
   const mostrar = (chave, texto, seletorTexto, preencher) => {
-    const item = document.querySelector(`[data-config="${chave}"]`);
-    if (!item || !texto) return;
-    item.hidden = false;
-    const alvo = item.querySelector(seletorTexto);
-    if (alvo) alvo.textContent = preencher ? preencher(texto) : texto;
+    if (!texto) return;
+    document.querySelectorAll(`[data-config="${chave}"]`).forEach((item) => {
+      item.hidden = false;
+      const alvo = item.querySelector(seletorTexto);
+      if (alvo) alvo.textContent = preencher ? preencher(texto) : texto;
+    });
   };
   mostrar('instagram', CONFIG.instagram, '[data-insta-texto]', (t) => `@${t.replace(/^@/, '')}`);
   const insta = document.querySelector('[data-insta]');
   if (insta && CONFIG.instagram) insta.href = `https://instagram.com/${CONFIG.instagram.replace(/^@/, '')}`;
   mostrar('cidade', [CONFIG.cidade, CONFIG.regiaoAtendida].filter(Boolean).join(', '), '[data-cidade-texto]');
   mostrar('horario', CONFIG.horarioAtendimento, '[data-horario-texto]');
-}
-
-function aplicarSecoes() {
-  if (CONFIG.secoes.pistaLed) return;
-  document.querySelectorAll('[data-secao="pistaLed"]').forEach((el) => {
-    el.hidden = true;
-  });
 }
 
 function aplicarServicos() {
@@ -126,7 +118,6 @@ function acompanharCliques() {
     const link = evento.target.closest?.('a[data-wa]');
     if (!link) return;
     link.href = wa.montarUrl(CONFIG.whatsapp, mensagemPara(link));
-    if (evento.defaultPrevented) return; // o botão lateral só abriu o painel
     const detalhe = { origem: link.dataset.waOrigem ?? 'desconhecida', tipo: link.dataset.wa };
     document.dispatchEvent(new CustomEvent('wa:click', { detail: detalhe }));
     if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'wa_click', ...detalhe });
@@ -136,7 +127,6 @@ function acompanharCliques() {
 export function iniciarSite() {
   aplicarNumero();
   aplicarContatos();
-  aplicarSecoes();
   aplicarServicos();
   atualizarJsonLd();
   avisoDeDesenvolvimento();

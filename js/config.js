@@ -12,7 +12,7 @@ export const CONFIG = Object.freeze({
 
   instagram: '', // ex.: 'krislei.decoracoes' (sem @) — vazio = não mostra
   cidade: '',
-  regiaoAtendida: '',
+  regiaoAtendida: 'Grande Florianópolis (SC)', // confirmado em 07/12/2026
   horarioAtendimento: '',
   // URL pública do site (usada no SEO). Padrão: GitHub Pages do repositório.
   siteUrl: 'https://krislei-decoracoes.vercel.app/',
@@ -20,8 +20,8 @@ export const CONFIG = Object.freeze({
   // null = "a confirmar" (a página usa texto neutro). true/false quando a cliente confirmar.
   servicos: Object.freeze({ entrega: null, montagem: null, retirada: null }),
 
-  // CONFIRMAR se a pista de LED faz parte do que ela aluga. false = some do portfólio, das peças e do 3D.
-  secoes: Object.freeze({ pistaLed: true }),
+  // Pista de LED: a Krislei NÃO oferece (confirmado em 07/12/2026). false = some do portfólio, das peças e do 3D.
+  secoes: Object.freeze({ pistaLed: false }),
 
   // CONFIRMAR quais ocasiões ela atende.
   ocasioes: Object.freeze([
