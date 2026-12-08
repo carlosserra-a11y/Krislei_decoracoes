@@ -6,8 +6,9 @@ const MOUSE_FINO = '(hover: hover) and (pointer: fine)';
 const ALVOS_REVELAR = 'main > section:not(.hero) h2, main > section:not(.hero) h2 + p, .etapas li, .faq details, .linha-tempo li, .historia__arco';
 const BOTOES_IMA = '.hero__cta .btn, .final .btn, .topo__zap';
 const AREAS_BALOES = [
-  { raiz: '.hero', itens: '.guirlanda i' },
+  { raiz: '.hero', itens: '.guirlanda i, .cena .bv' },
   { raiz: '.final', itens: '.final__baloes svg' },
+  { raiz: 'main > section:not(.hero):not(.final)', itens: '.fundo-vivo .fv--balao, .fundo-vivo .fv--bolha' },
 ];
 const RENASCE_EM = 6000;
 

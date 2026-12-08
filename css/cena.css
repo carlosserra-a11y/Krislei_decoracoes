@@ -1,0 +1,140 @@
+/* Cena viva do topo e fundos animados de cada seção. Só transform, opacity e rotate (leve); pausa fora da tela. */
+:root { --lilas: #B9A3E3; --ceu: #8FC3FF; --laranja: #FF9A5C; --branco: #FFFFFF; }
+
+/* ===== Camadas do topo ===== */
+.cena { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; container-type: size; }
+.cena__camada { position: absolute; inset: 0; transition: translate 0.7s var(--ease); }
+.cena__camada--aurora { translate: calc(var(--ox, 0) * -16px) calc(var(--oy, 0) * -10px + var(--p, 0) * -30px); }
+.cena__camada--festao { translate: calc(var(--ox, 0) * 8px) calc(var(--p, 0) * -60px); }
+.cena__camada--baloes { translate: calc(var(--ox, 0) * -30px) calc(var(--oy, 0) * -18px + var(--p, 0) * -110px); }
+.cena__camada--brilhos { translate: calc(var(--ox, 0) * -10px) calc(var(--oy, 0) * -6px + var(--p, 0) * -50px); }
+.cena__camada--confete { translate: calc(var(--ox, 0) * 14px) calc(var(--p, 0) * -80px); }
+
+/* aurora: manchas de luz que derivam devagar */
+.au { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: 0.34; will-change: transform; animation: deriva var(--t) ease-in-out infinite alternate; background: radial-gradient(circle, var(--cor) 0, transparent 62%); }
+.au--1 { --cor: var(--luz); --t: 22s; left: -22vmax; top: -28vmax; }
+.au--2 { --cor: var(--chiclete); --t: 28s; right: -28vmax; top: 6%; opacity: 0.22; }
+.au--3 { --cor: var(--margarida); --t: 34s; left: 18%; bottom: -42vmax; opacity: 0.2; }
+@keyframes deriva { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.15); } }
+
+/* bandeirinhas */
+.festao { position: absolute; left: -2%; right: -2%; top: calc(var(--topo-h) + 2px + var(--topo, 0px)); height: var(--alt); transform-origin: 50% 0; animation: balanca-fio 7s ease-in-out infinite alternate; }
+.festao__fio { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fl { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; margin-left: -13px; border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 34px solid var(--c); transform-origin: 50% 0; rotate: var(--r); opacity: 0.92; animation: ondula var(--t) var(--d) ease-in-out infinite alternate; }
+@keyframes ondula { to { rotate: calc(var(--r) + 9deg); } }
+@keyframes balanca-fio { to { rotate: 0.5deg; } }
+
+@media (max-width: 899px) { .fl { margin-left: -9px; border-left-width: 9px; border-right-width: 9px; border-top-width: 24px; } }
+
+/* balões que sobem, alguns com carinha */
+.bv-voa { position: absolute; left: var(--x); bottom: -18%; width: var(--s); will-change: transform; animation: balao-sobe var(--t) var(--d) linear infinite; }
+@keyframes balao-sobe { to { transform: translate3d(var(--dx), -125vh, 0); } }
+@supports (height: 1cqh) { @keyframes balao-sobe { to { transform: translate3d(var(--dx), -125cqh, 0); } } }
+.bv {
+  position: relative; display: block; width: 100%; aspect-ratio: 5 / 6; border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%; transform-origin: 50% 100%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 5%, color-mix(in srgb, var(--c) 58%, #fff) 16%, var(--c) 48%, color-mix(in srgb, var(--c) 62%, #2B0F3A) 100%);
+  box-shadow: inset -5px -7px 12px rgba(43, 15, 58, 0.16); animation: balao-balanca 4.6s ease-in-out infinite alternate; transition: opacity 0.15s, scale 0.15s;
+}
+.bv::before { content: ''; position: absolute; left: 50%; bottom: -6px; width: 9px; height: 8px; margin-left: -4.5px; background: var(--c); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.bv::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; height: calc(var(--s) * 1.5); background: linear-gradient(rgba(255, 255, 255, 0.7), transparent); transform-origin: top; animation: fio-ondula 2.2s ease-in-out infinite alternate; }
+@keyframes balao-balanca { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes fio-ondula { from { rotate: -5deg; } to { rotate: 5deg; } }
+.bv--rosto b { position: absolute; left: 50%; top: 40%; width: 46%; height: 30%; translate: -50% 0; animation: pisca 5.5s infinite;
+  background:
+    radial-gradient(circle at 16% 18%, #2B0F3A 0 calc(var(--s) * 0.034), transparent calc(var(--s) * 0.04)),
+    radial-gradient(circle at 84% 18%, #2B0F3A 0 calc(var(--s) * 0.034), transparent calc(var(--s) * 0.04)); }
+.bv--rosto b::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 44%; height: 38%; translate: -50% 0; border-bottom: 2.5px solid #2B0F3A; border-radius: 0 0 50% 50%; }
+@keyframes pisca { 0%, 92%, 100% { scale: 1; } 95% { scale: 1 0.12; } }
+.bv.estourado { opacity: 0; scale: 0; }
+
+/* brilhos (estrelas de quatro pontas) e confete que cai devagar */
+.br, .fv--estrela, .rastro {
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 0c.9 6.2 5.8 11.1 12 12-6.2.9-11.1 5.8-12 12-.9-6.2-5.8-11.1-12-12C6.2 11.1 11.1 6.2 12 0z'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 0c.9 6.2 5.8 11.1 12 12-6.2.9-11.1 5.8-12 12-.9-6.2-5.8-11.1-12-12C6.2 11.1 11.1 6.2 12 0z'/></svg>") center / contain no-repeat;
+  background: var(--c);
+}
+.br { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); opacity: 0; animation: brilha var(--t) var(--d) ease-in-out infinite; }
+@keyframes brilha { 0%, 100% { opacity: 0; scale: 0.3; rotate: 0deg; } 50% { opacity: 1; scale: 1; rotate: 45deg; } }
+.cf { position: absolute; left: var(--x); top: -6%; width: var(--s); height: calc(var(--s) * 0.55); border-radius: 2px; background: var(--c); opacity: 0.8; animation: cf-cai var(--t) var(--d) linear infinite, cf-gira calc(var(--t) / 4) linear infinite; }
+@keyframes cf-cai { to { transform: translate3d(var(--dx), 110vh, 0); } }
+@supports (height: 1cqh) { @keyframes cf-cai { to { transform: translate3d(var(--dx), 110cqh, 0); } } }
+@keyframes cf-gira { to { rotate: 720deg; } }
+
+/* rastro de estrelinhas do dedo ou do mouse */
+.rastro { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); animation: rastro 0.9s ease-out forwards; }
+@keyframes rastro { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 0.2; translate: var(--dx) 30px; rotate: 90deg; } }
+
+/* selo giratório (só em tela grande) */
+.selo { display: none; }
+@media (min-width: 1000px) {
+  .selo { position: absolute; right: clamp(1rem, 4vw, 4rem); top: calc(var(--topo-h) + 3.2rem); z-index: 1; display: block; width: 136px; height: 136px; pointer-events: none; }
+  .selo svg { width: 100%; height: 100%; overflow: visible; animation: gira-selo 26s linear infinite; }
+  .selo text { fill: #fff; font: 700 9px var(--fonte-corpo); paint-order: stroke; stroke: rgba(26, 6, 36, 0.35); stroke-width: 1.5px; }
+  .selo__miolo { position: absolute; inset: 37px; display: grid; place-items: center; border-radius: 50%; background: var(--margarida); color: var(--jabuticaba); box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5); }
+  .selo__miolo svg { width: 28px; height: 28px; fill: currentColor; animation: none; }
+}
+@keyframes gira-selo { to { rotate: 360deg; } }
+
+@media (max-width: 899px) { .cena .bv-voa { width: calc(var(--s) * 0.78); } }
+.topo:not(.solido) .logo { text-shadow: 0 1px 10px rgba(26, 6, 36, 0.65); }
+
+/* texto do topo legível mesmo com balões claros passando atrás */
+.hero__texto { text-shadow: 0 2px 16px rgba(26, 6, 36, 0.5); }
+.hero__texto .btn { text-shadow: none; }
+
+/* o carrossel acompanha o mouse e brilha no chão */
+.giro { perspective-origin: calc(50% + var(--ox, 0) * 7%) 42%; }
+.giro::before { content: ''; position: absolute; left: 50%; bottom: 4px; z-index: -1; width: 74%; height: 38px; translate: -50% 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--luz) 85%, #fff), color-mix(in srgb, var(--luz) 30%, transparent) 55%, transparent 72%); animation: pulso-chao 4.5s ease-in-out infinite alternate; }
+@keyframes pulso-chao { from { opacity: 0.55; scale: 0.9 1; } to { opacity: 1; scale: 1.08 1; } }
+
+/* ===== Fundos vivos das seções ===== */
+.fundo-vivo { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; container-type: size; }
+.portfolio > .container, .monte > .container, .historia > .container, .duvidas > .container, .rodape > .container, .rodape > .rodape__copy { position: relative; z-index: 1; }
+.fv { position: absolute; left: var(--x); width: var(--s); height: var(--s); color: var(--c); }
+.fv--balao { bottom: -10%; height: calc(var(--s) * 1.2); border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%; opacity: 0.72;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 6%, color-mix(in srgb, currentColor 55%, #fff) 17%, currentColor 52%, color-mix(in srgb, currentColor 65%, #2B0F3A) 100%);
+  animation: fv-sobe var(--t) var(--d) linear infinite, fv-balanca 5s ease-in-out infinite alternate; transition: opacity 0.15s, scale 0.15s; }
+.fv--balao::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; height: calc(var(--s) * 1.1); background: linear-gradient(rgba(43, 15, 58, 0.3), transparent); }
+.fv--bolha { bottom: -10%; border-radius: 50%; border: 2px solid #fff; opacity: 0.95; transition: opacity 0.15s, scale 0.15s; box-shadow: 0 0 0 1.5px rgba(86, 196, 166, 0.5), inset 0 0 14px rgba(255, 255, 255, 0.85);
+  background: radial-gradient(circle at 30% 25%, #fff 0 9%, rgba(255, 255, 255, 0.25) 32%, transparent 62%), radial-gradient(circle at 72% 82%, rgba(143, 195, 255, 0.5), transparent 55%), radial-gradient(circle at 25% 80%, rgba(255, 154, 200, 0.35), transparent 50%);
+  animation: fv-sobe var(--t) var(--d) linear infinite, fv-oscila 3.4s ease-in-out infinite alternate; }
+.fv--coracao { bottom: -8%; opacity: 0.62; animation: fv-sobe var(--t) var(--d) linear infinite, fv-balanca 4s ease-in-out infinite alternate; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-7.500-4.600-9.600-9.200C.9 8.400 2.900 4.500 6.600 4.500c2 0 3.600 1 5.400 3.100 1.800-2.100 3.400-3.100 5.400-3.100 3.700 0 5.700 3.900 4.200 7.300C19.500 16.400 12 21 12 21z'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-7.500-4.600-9.600-9.200C.9 8.400 2.900 4.500 6.600 4.500c2 0 3.600 1 5.400 3.100 1.800-2.100 3.400-3.100 5.400-3.100 3.700 0 5.700 3.900 4.200 7.300C19.500 16.400 12 21 12 21z'/></svg>") center / contain no-repeat; }
+.fv--estrela { top: var(--y); opacity: 0; animation: brilha var(--t) var(--d) ease-in-out infinite; }
+.fv--confete { top: -6%; height: calc(var(--s) * 0.55); border-radius: 2px; background: currentColor; opacity: 0.75; animation: cf-cai var(--t) var(--d) linear infinite, cf-gira calc(var(--t) / 4) linear infinite; }
+@keyframes fv-sobe { to { transform: translate3d(var(--dx), -115vh, 0); } }
+@supports (height: 1cqh) { @keyframes fv-sobe { to { transform: translate3d(var(--dx), -115cqh, 0); } } }
+@keyframes fv-balanca { from { rotate: -6deg; } to { rotate: 6deg; } }
+@keyframes fv-oscila { from { scale: 1; } to { scale: 1.1 0.94; } }
+.fv.estourado { opacity: 0 !important; scale: 0; }
+
+/* fora da tela: tudo parado */
+.parada .au, .parada .festao, .parada .fl, .parada .bv-voa, .parada .bv, .parada .bv::after, .parada .bv b, .parada .br, .parada .cf, .parada .selo svg, .parada .giro::before,
+.fundo-vivo.parada .fv, .final.parada .final__baloes svg { animation-play-state: paused; }
+
+/* ===== Fundos das seções: cor e brilho parados, de graça ===== */
+.portfolio { background: radial-gradient(ellipse 55% 24% at 6% 36%, rgba(255, 201, 60, 0.2), transparent 70%), radial-gradient(ellipse 50% 26% at 98% 64%, rgba(142, 227, 203, 0.34), transparent 70%), var(--algodao); }
+.monte { background: radial-gradient(ellipse 46% 26% at 86% 14%, rgba(255, 255, 255, 0.75), transparent 70%), radial-gradient(ellipse 44% 24% at 4% 82%, rgba(185, 163, 227, 0.22), transparent 70%), #DDF6EE; }
+.historia { background: radial-gradient(rgba(255, 255, 255, 0.4) 2px, transparent 2.6px) 0 0 / 26px 26px, #FFD3E3; }
+.duvidas { background: radial-gradient(ellipse 48% 26% at 94% 18%, rgba(185, 163, 227, 0.3), transparent 70%), radial-gradient(ellipse 52% 28% at 3% 84%, rgba(255, 92, 154, 0.14), transparent 70%), var(--algodao); }
+
+/* pequenos mimos ao toque */
+.filtro, .etapas li, .faq summary { transition: transform 0.25s var(--ease), background-color 0.2s; }
+@media (hover: hover) {
+  .filtro:hover { transform: translateY(-2px) rotate(-1.5deg); }
+  .etapas li:hover { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au, .festao, .fl, .bv, .bv::after, .bv--rosto b, .selo svg, .giro::before, .br, .fv { animation: none; }
+  .bv-voa { animation: none; bottom: auto; top: var(--y); }
+  .br { opacity: 0.85; scale: 1; }
+  .cf { display: none; }
+  .fv--balao, .fv--bolha, .fv--coracao { bottom: auto; top: var(--y); }
+  .fv--estrela { opacity: 0.8; }
+  .fv--confete { display: none; }
+  .cena__camada, .filtro, .etapas li { transition: none; }
+  .cena__camada { translate: none; }
+}

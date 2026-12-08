@@ -38,22 +38,23 @@ function ligarLuz(hero) {
   hero.addEventListener('pointerleave', () => hero.classList.remove('luz-viva'));
 }
 
-/** `--p` (0 a 1) move texto, vitrine, vídeo e raios em velocidades diferentes. */
+/** `--p` (0 a 1) move texto, vitrine, vídeo e raios em velocidades diferentes. Só escreve quando o valor muda. */
 function ligarRolagem(hero) {
-  let visivel = true;
   let agendado = false;
+  let anterior = -1;
   const aplicar = () => {
     agendado = false;
-    hero.style.setProperty('--p', progressoDoHero(window.scrollY, hero.offsetHeight).toFixed(3));
+    const p = +progressoDoHero(window.scrollY, hero.offsetHeight).toFixed(3);
+    if (p === anterior) return; // longe do topo o valor fica em 1: nada a fazer
+    anterior = p;
+    hero.style.setProperty('--p', String(p));
   };
   window.addEventListener('scroll', () => {
-    if (!visivel || agendado) return;
+    if (agendado) return;
     agendado = true;
     requestAnimationFrame(aplicar);
   }, { passive: true });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entrada]) => { visivel = entrada.isIntersecting; }).observe(hero);
-  }
+  window.addEventListener('resize', aplicar);
   aplicar();
 }
 

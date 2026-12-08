@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="css/secoes.css?v=6">
   <link rel="stylesheet" href="css/estudio.css?v=6">
   <link rel="stylesheet" href="css/cinema.css?v=1">
+  <link rel="stylesheet" href="css/cena.css?v=1">
 
   <script>
     /* abertura de filme: 1 vez por sessão, só no topo e nunca com movimento reduzido */
@@ -94,6 +95,8 @@
     <section class="hero" id="topo" aria-labelledby="hero-titulo">
       <div class="hero__tela" aria-hidden="true"><video class="hero__video" muted loop playsinline preload="none" tabindex="-1" poster="assets/otimizado/04-480.webp"></video></div>
       <div class="hero__grao" aria-hidden="true"></div>
+      <div class="cena" aria-hidden="true"></div>
+      <div class="selo" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="selo-arco" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#selo-arco" textLength="280" lengthAdjust="spacing">aluguel de decorações • Grande Florianópolis • </textPath></text></svg><span class="selo__miolo"><svg viewBox="0 0 24 24"><use href="#i-balao"/></svg></span></div>
       <div class="guirlanda" id="guirlanda" aria-hidden="true" data-px="-0.16"></div>
       <div class="abertura" aria-hidden="true"><i class="abertura__cortina abertura__cortina--e"></i><i class="abertura__cortina abertura__cortina--d"></i><i class="abertura__barra abertura__barra--c"></i><i class="abertura__barra abertura__barra--b"></i></div>
       <div class="hero__grade container">
@@ -326,7 +329,7 @@
       <a href="#monte"><svg aria-hidden="true"><use href="#i-cubo"/></svg>Montar 3D</a>
       <a href="#duvidas"><svg aria-hidden="true"><use href="#i-duvida"/></svg>Dúvidas</a>
     </nav>
-    <a class="zap" id="zap" data-wa="geral" data-wa-origem="botao-lateral" href="https://wa.me/5548988690917" target="_blank" rel="noopener">
+    <a class="zap" id="zap" data-wa="geral" data-wa-origem="botao-lateral" href="https://wa.me/5548988690917" target="_blank" rel="noopener" aria-label="Fale com a Krislei pelo WhatsApp">
       <span class="zap__rotulo" aria-hidden="true">Fale com a Krislei</span>
       <span class="zap__bola"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
     </a>
